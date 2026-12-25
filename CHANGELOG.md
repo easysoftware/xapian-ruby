@@ -1,3 +1,6 @@
+## 1.5.2 (unreleased)
+- Custom modification: do not recalculate the maximum weight after each match when there is no minimum weight
+
 ## 1.5.1 (Aug 29th, 2024)
 - Update ruby swig wrappers
 

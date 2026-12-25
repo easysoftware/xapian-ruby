@@ -26,6 +26,14 @@ task :default do
   system! "mkdir -p lib"
 
   Dir.chdir core do
+    # Without a minimum weight no match can be rejected, so skip the check that walks the whole query tree after each
+    # match. The first two early-termination checks in this file already do.
+    matcher = "matcher/multimatch.cc"
+    check = "\t\tif (rare(getorrecalc_maxweight(pl.get()) < min_weight)) {\n\t\t    LOGLINE(MATCH, \"*** TERMINATING EARLY (3)\");"
+    source = File.binread(matcher)
+    raise "#{matcher}: early-termination check not found" unless source.include?(check)
+    File.binwrite(matcher, source.sub(check) { check.sub("if (", "if (min_weight > 0.0 && ") })
+
     system! 'sed -i".bak" -e "s/darwin\\[91\\]/darwin[912]/g" configure'
     system! "./configure --prefix=#{prefix} --exec-prefix=#{prefix} --enable-64bit-docid --enable-64bit-termcount --enable-64bit-termpos --disable-documentation"
     system! "make"
