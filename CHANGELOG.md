@@ -1,3 +1,8 @@
+## 1.6.0 (unreleased)
+- Update xapian-core and xapian-bindings to 1.4.33
+- Pack the original Xapian archives and keep our changes as patches next to them
+- Remove the prototype of the exact-op feature, the ruby bindings have not offered it since 1.5.1
+
 ## 1.5.2 (unreleased)
 - Custom modification: do not recalculate the maximum weight after each match when there is no minimum weight
 

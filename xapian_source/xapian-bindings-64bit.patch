@@ -1,0 +1,4036 @@
+--- a/ruby/xapian_wrap.cc
++++ b/ruby/xapian_wrap.cc
+@@ -2331,19 +2331,20 @@
+ #define SWIGTYPE_p_feature_flag swig_types[74]
+ #define SWIGTYPE_p_flags swig_types[75]
+ #define SWIGTYPE_p_int swig_types[76]
+-#define SWIGTYPE_p_reference swig_types[77]
+-#define SWIGTYPE_p_std__string swig_types[78]
+-#define SWIGTYPE_p_stem_strategy swig_types[79]
+-#define SWIGTYPE_p_stop_strategy swig_types[80]
+-#define SWIGTYPE_p_swig__ConstIterator swig_types[81]
+-#define SWIGTYPE_p_swig__GC_VALUE swig_types[82]
+-#define SWIGTYPE_p_swig__Iterator swig_types[83]
+-#define SWIGTYPE_p_type_smoothing swig_types[84]
+-#define SWIGTYPE_p_unsigned_int swig_types[85]
+-#define SWIGTYPE_p_unsigned_long swig_types[86]
+-#define SWIGTYPE_p_void swig_types[87]
+-static swig_type_info *swig_types[89];
+-static swig_module_info swig_module = {swig_types, 88, 0, 0, 0, 0};
++#define SWIGTYPE_p_long swig_types[77]
++#define SWIGTYPE_p_reference swig_types[78]
++#define SWIGTYPE_p_std__string swig_types[79]
++#define SWIGTYPE_p_stem_strategy swig_types[80]
++#define SWIGTYPE_p_stop_strategy swig_types[81]
++#define SWIGTYPE_p_swig__ConstIterator swig_types[82]
++#define SWIGTYPE_p_swig__GC_VALUE swig_types[83]
++#define SWIGTYPE_p_swig__Iterator swig_types[84]
++#define SWIGTYPE_p_type_smoothing swig_types[85]
++#define SWIGTYPE_p_unsigned_int swig_types[86]
++#define SWIGTYPE_p_unsigned_long swig_types[87]
++#define SWIGTYPE_p_void swig_types[88]
++static swig_type_info *swig_types[90];
++static swig_module_info swig_module = {swig_types, 89, 0, 0, 0, 0};
+ #define SWIG_TypeQuery(name) SWIG_TypeQueryModule(&swig_module, &swig_module, name)
+ #define SWIG_MangledTypeQuery(name) SWIG_MangledTypeQueryModule(&swig_module, &swig_module, name)
+ 
+@@ -3521,22 +3522,6 @@
+ }
+ 
+ 
+-SWIGINTERN int
+-SWIG_AsVal_unsigned_SS_int (VALUE obj, unsigned int *val)
+-{
+-  unsigned long v;
+-  int res = SWIG_AsVal_unsigned_SS_long (obj, &v);
+-  if (SWIG_IsOK(res)) {
+-    if ((v > UINT_MAX)) {
+-      return SWIG_OverflowError;
+-    } else {
+-      if (val) *val = static_cast< unsigned int >(v);
+-    }
+-  }  
+-  return res;
+-}
+-
+-
+ SWIGINTERNINLINE VALUE
+ SWIG_From_std_string  (const std::string& s)
+ {
+@@ -3621,6 +3606,22 @@
+ SWIGINTERN std::string Xapian_ValueIterator_get_value(Xapian::ValueIterator const *self){ return **self; }
+ SWIGINTERN void Xapian_ValueIterator_next(Xapian::ValueIterator *self){ ++(*self); }
+ 
++SWIGINTERN int
++SWIG_AsVal_unsigned_SS_int (VALUE obj, unsigned int *val)
++{
++  unsigned long v;
++  int res = SWIG_AsVal_unsigned_SS_long (obj, &v);
++  if (SWIG_IsOK(res)) {
++    if ((v > UINT_MAX)) {
++      return SWIG_OverflowError;
++    } else {
++      if (val) *val = static_cast< unsigned int >(v);
++    }
++  }  
++  return res;
++}
++
++
+ /*@SWIG:/home/olly/git/xapian-1.4/TMP.make_dist.SjTgMmtQHI/swig/Lib/ruby/rubyprimtypes.swg,19,%ruby_aux_method@*/
+ SWIGINTERN VALUE SWIG_AUX_NUM2DBL(VALUE arg)
+ {
+@@ -4094,8 +4095,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_min"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4109,8 +4110,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_est"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4124,8 +4125,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_max"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4154,8 +4155,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("docid"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::docid""'");
+   }
+@@ -4178,7 +4179,7 @@
+   VALUE obj1 = Qnil ;
+   VALUE SWIGUNUSED result;
+   
+-  obj0 = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(did));
++  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(did));
+   obj1 = SWIG_From_double(static_cast< double >(min_wt));
+   result = rb_funcall(swig_get_self(), rb_intern("skip_to"), 2,obj0,obj1);
+ }
+@@ -4190,7 +4191,7 @@
+   VALUE obj1 = Qnil ;
+   VALUE SWIGUNUSED result;
+   
+-  obj0 = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(did));
++  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(did));
+   obj1 = SWIG_From_double(static_cast< double >(min_wt));
+   result = rb_funcall(swig_get_self(), rb_intern("check"), 2,obj0,obj1);
+   bool swig_val;
+@@ -4293,8 +4294,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_min"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4308,8 +4309,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_est"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4323,8 +4324,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_max"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4353,8 +4354,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("docid"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::docid""'");
+   }
+@@ -4377,7 +4378,7 @@
+   VALUE obj1 = Qnil ;
+   VALUE SWIGUNUSED result;
+   
+-  obj0 = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(min_docid));
++  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(min_docid));
+   obj1 = SWIG_From_double(static_cast< double >(min_wt));
+   result = rb_funcall(swig_get_self(), rb_intern("skip_to"), 2,obj0,obj1);
+ }
+@@ -4389,7 +4390,7 @@
+   VALUE obj1 = Qnil ;
+   VALUE SWIGUNUSED result;
+   
+-  obj0 = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(min_docid));
++  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(min_docid));
+   obj1 = SWIG_From_double(static_cast< double >(min_wt));
+   result = rb_funcall(swig_get_self(), rb_intern("check"), 2,obj0,obj1);
+   bool swig_val;
+@@ -4492,8 +4493,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_min"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4507,8 +4508,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_est"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4522,8 +4523,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("get_termfreq_max"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::doccount""'");
+   }
+@@ -4552,8 +4553,8 @@
+   VALUE SWIGUNUSED result;
+   
+   result = rb_funcall(swig_get_self(), rb_intern("docid"), 0, Qnil);
+-  unsigned int swig_val;
+-  int swig_res = SWIG_AsVal_unsigned_SS_int(result, &swig_val);
++  unsigned long swig_val;
++  int swig_res = SWIG_AsVal_unsigned_SS_long(result, &swig_val);
+   if (!SWIG_IsOK(swig_res)) {
+     Swig::DirectorTypeMismatchException::raise(SWIG_ErrorType(SWIG_ArgError(swig_res)), "in output value of type '""Xapian::docid""'");
+   }
+@@ -4576,7 +4577,7 @@
+   VALUE obj1 = Qnil ;
+   VALUE SWIGUNUSED result;
+   
+-  obj0 = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(min_docid));
++  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(min_docid));
+   obj1 = SWIG_From_double(static_cast< double >(min_wt));
+   result = rb_funcall(swig_get_self(), rb_intern("skip_to"), 2,obj0,obj1);
+ }
+@@ -4588,7 +4589,7 @@
+   VALUE obj1 = Qnil ;
+   VALUE SWIGUNUSED result;
+   
+-  obj0 = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(min_docid));
++  obj0 = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(min_docid));
+   obj1 = SWIG_From_double(static_cast< double >(min_wt));
+   result = rb_funcall(swig_get_self(), rb_intern("check"), 2,obj0,obj1);
+   bool swig_val;
+@@ -6144,7 +6145,7 @@
+   Xapian::termpos arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -6155,7 +6156,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PositionIterator *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PositionIterator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termpos","skip_to", 2, argv[0] ));
+   } 
+@@ -6275,7 +6276,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -6434,7 +6435,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -6466,7 +6467,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -6498,7 +6499,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -6567,7 +6568,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -6578,7 +6579,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PostingIterator *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PostingIterator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","skip_to", 2, argv[0] ));
+   } 
+@@ -6698,7 +6699,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -6844,7 +6845,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -6876,7 +6877,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -6908,7 +6909,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -7261,7 +7262,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -7306,7 +7307,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -7317,7 +7318,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ValueIterator *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ValueIterator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","skip_to", 2, argv[0] ));
+   } 
+@@ -7343,7 +7344,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   bool result;
+   VALUE vresult = Qnil;
+@@ -7356,7 +7357,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ValueIterator *","check", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ValueIterator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","check", 2, argv[0] ));
+   } 
+@@ -7849,9 +7850,9 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   
+   if ((argc < 3) || (argc > 3)) {
+@@ -7873,12 +7874,12 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termpos","add_posting", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termpos >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","add_posting", 4, argv[2] ));
+   } 
+@@ -7908,7 +7909,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -7930,7 +7931,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termpos","add_posting", 3, argv[1] ));
+   } 
+@@ -7973,7 +7974,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -7992,12 +7993,12 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+           {
+-            int res = SWIG_AsVal_unsigned_SS_int(argv[3], NULL);
++            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+             _v = SWIG_CheckState(res);
+           }
+           if (_v) {
+@@ -8025,7 +8026,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -8047,7 +8048,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","add_term", 3, argv[1] ));
+   } 
+@@ -8147,7 +8148,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -8219,9 +8220,9 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   
+   if ((argc < 3) || (argc > 3)) {
+@@ -8243,12 +8244,12 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termpos","remove_posting", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termpos >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","remove_posting", 4, argv[2] ));
+   } 
+@@ -8278,7 +8279,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -8300,7 +8301,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termpos","remove_posting", 3, argv[1] ));
+   } 
+@@ -8343,7 +8344,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -8362,12 +8363,12 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+           {
+-            int res = SWIG_AsVal_unsigned_SS_int(argv[3], NULL);
++            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+             _v = SWIG_CheckState(res);
+           }
+           if (_v) {
+@@ -8397,11 +8398,11 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+-  unsigned int val5 ;
++  unsigned long val5 ;
+   int ecode5 = 0 ;
+   Xapian::termpos result;
+   VALUE vresult = Qnil;
+@@ -8425,17 +8426,17 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termpos","remove_postings", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termpos >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termpos","remove_postings", 4, argv[2] ));
+   } 
+   arg4 = static_cast< Xapian::termpos >(val4);
+-  ecode5 = SWIG_AsVal_unsigned_SS_int(argv[3], &val5);
++  ecode5 = SWIG_AsVal_unsigned_SS_long(argv[3], &val5);
+   if (!SWIG_IsOK(ecode5)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode5), Ruby_Format_TypeError( "", "Xapian::termcount","remove_postings", 5, argv[3] ));
+   } 
+@@ -8449,7 +8450,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   if (SWIG_IsNewObj(res2)) delete arg2;
+   return vresult;
+ fail:
+@@ -8467,9 +8468,9 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   Xapian::termpos result;
+   VALUE vresult = Qnil;
+@@ -8493,12 +8494,12 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termpos","remove_postings", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termpos >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termpos","remove_postings", 4, argv[2] ));
+   } 
+@@ -8512,7 +8513,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   if (SWIG_IsNewObj(res2)) delete arg2;
+   return vresult;
+ fail:
+@@ -8542,12 +8543,12 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+           {
+-            int res = SWIG_AsVal_unsigned_SS_int(argv[3], NULL);
++            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+             _v = SWIG_CheckState(res);
+           }
+           if (_v) {
+@@ -8567,17 +8568,17 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+           {
+-            int res = SWIG_AsVal_unsigned_SS_int(argv[3], NULL);
++            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+             _v = SWIG_CheckState(res);
+           }
+           if (_v) {
+             {
+-              int res = SWIG_AsVal_unsigned_SS_int(argv[4], NULL);
++              int res = SWIG_AsVal_unsigned_SS_long(argv[4], NULL);
+               _v = SWIG_CheckState(res);
+             }
+             if (_v) {
+@@ -8696,7 +8697,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -8784,7 +8785,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -8872,7 +8873,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -9407,9 +9408,9 @@
+   Xapian::termcount arg2 ;
+   Xapian::termpos arg3 ;
+   int res1 = SWIG_OLDOBJ ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   const char *classname SWIGUNUSED = "Xapian::Query";
+   Xapian::Query *result = 0 ;
+@@ -9428,12 +9429,12 @@
+     }
+     arg1 = ptr;
+   }
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[1], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[1], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","Query", 2, argv[1] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[2], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[2], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termpos","Query", 3, argv[2] ));
+   } 
+@@ -9461,7 +9462,7 @@
+   std::string *arg1 = 0 ;
+   Xapian::termcount arg2 ;
+   int res1 = SWIG_OLDOBJ ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   const char *classname SWIGUNUSED = "Xapian::Query";
+   Xapian::Query *result = 0 ;
+@@ -9480,7 +9481,7 @@
+     }
+     arg1 = ptr;
+   }
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[1], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[1], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","Query", 2, argv[1] ));
+   } 
+@@ -9919,7 +9920,7 @@
+   int val1 ;
+   int ecode1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   int val4 ;
+   int ecode4 = 0 ;
+@@ -9947,7 +9948,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[2], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[2], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","Query", 3, argv[2] ));
+   } 
+@@ -9989,7 +9990,7 @@
+   int val1 ;
+   int ecode1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   int val4 ;
+   int ecode4 = 0 ;
+@@ -10015,7 +10016,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[2], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[2], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","Query", 3, argv[2] ));
+   } 
+@@ -10051,7 +10052,7 @@
+   int val1 ;
+   int ecode1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   const char *classname SWIGUNUSED = "Xapian::Query";
+   Xapian::Query *result = 0 ;
+@@ -10075,7 +10076,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[2], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[2], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","Query", 3, argv[2] ));
+   } 
+@@ -10153,7 +10154,7 @@
+   Xapian::termcount arg4 ;
+   int val1 ;
+   int ecode1 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   const char *classname SWIGUNUSED = "Xapian::Query";
+   Xapian::Query *result = 0 ;
+@@ -10176,7 +10177,7 @@
+       (&arg3)->end(0);
+     }
+   }
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","Query", 4, argv[2] ));
+   } 
+@@ -10370,7 +10371,7 @@
+   }
+   arg1 = reinterpret_cast< Xapian::Query * >(argp1);
+   result = (Xapian::termcount)((Xapian::Query const *)arg1)->get_length();
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -10839,7 +10840,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -10919,7 +10920,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -10966,7 +10967,7 @@
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -10981,12 +10982,12 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -11030,7 +11031,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -11056,7 +11057,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -12191,7 +12192,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   int res4 = SWIG_OLDOBJ ;
+   
+@@ -12214,7 +12215,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","index_text", 3, argv[1] ));
+   } 
+@@ -12257,7 +12258,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -12279,7 +12280,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","index_text", 3, argv[1] ));
+   } 
+@@ -12379,7 +12380,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -12398,7 +12399,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -12431,7 +12432,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   int res4 = SWIG_OLDOBJ ;
+   
+@@ -12454,7 +12455,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","index_text_without_positions", 3, argv[1] ));
+   } 
+@@ -12497,7 +12498,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -12519,7 +12520,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","index_text_without_positions", 3, argv[1] ));
+   } 
+@@ -12619,7 +12620,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -12638,7 +12639,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -12668,7 +12669,7 @@
+   Xapian::termpos arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -12679,7 +12680,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::TermGenerator *","increase_termpos", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::TermGenerator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termpos","increase_termpos", 2, argv[0] ));
+   } 
+@@ -12755,7 +12756,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -12798,7 +12799,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -12811,7 +12812,7 @@
+   Xapian::termpos arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -12822,7 +12823,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::TermGenerator *","set_termpos", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::TermGenerator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termpos","set_termpos", 2, argv[0] ));
+   } 
+@@ -13092,7 +13093,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   if (SWIG_IsNewObj(res2)) delete arg2;
+   return vresult;
+ fail:
+@@ -13173,7 +13174,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -13205,7 +13206,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -13237,7 +13238,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -13269,7 +13270,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -13301,7 +13302,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -13333,7 +13334,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -13365,7 +13366,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -14433,7 +14434,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -14638,7 +14639,7 @@
+   Xapian::doccount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::docid result;
+   VALUE vresult = Qnil;
+@@ -14651,7 +14652,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::MSet const *","get_docid", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::MSet * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_docid", 2, argv[0] ));
+   } 
+@@ -14665,7 +14666,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -14678,7 +14679,7 @@
+   Xapian::doccount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::Document result;
+   VALUE vresult = Qnil;
+@@ -14691,7 +14692,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::MSet const *","get_document", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::MSet * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_document", 2, argv[0] ));
+   } 
+@@ -14718,7 +14719,7 @@
+   Xapian::doccount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::MSetIterator result;
+   VALUE vresult = Qnil;
+@@ -14731,7 +14732,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::MSet const *","get_hit", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::MSet * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_hit", 2, argv[0] ));
+   } 
+@@ -14758,7 +14759,7 @@
+   Xapian::doccount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   int result;
+   VALUE vresult = Qnil;
+@@ -14771,7 +14772,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::MSet const *","get_document_percentage", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::MSet * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_document_percentage", 2, argv[0] ));
+   } 
+@@ -14853,7 +14854,7 @@
+   Xapian::MSet::size_type arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -14864,7 +14865,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::MSetIterator *","off_from_end", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::MSetIterator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::MSet::size_type","off_from_end", 2, argv[0] ));
+   } 
+@@ -14893,7 +14894,7 @@
+   }
+   arg1 = reinterpret_cast< Xapian::MSetIterator * >(argp1);
+   result = (Xapian::MSet::size_type) ((arg1)->off_from_end);
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -14964,7 +14965,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -15092,7 +15093,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -15263,7 +15264,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -15626,7 +15627,7 @@
+ _wrap___add____SWIG_0(int argc, VALUE *argv, VALUE self) {
+   Xapian::MSetIterator::difference_type arg1 ;
+   Xapian::MSetIterator *arg2 = 0 ;
+-  int val1 ;
++  long val1 ;
+   int ecode1 = 0 ;
+   void *argp2 = 0 ;
+   int res2 = 0 ;
+@@ -15636,7 +15637,7 @@
+   if ((argc < 2) || (argc > 2)) {
+     rb_raise(rb_eArgError, "wrong # of arguments(%d for 2)",argc); SWIG_fail;
+   }
+-  ecode1 = SWIG_AsVal_int(argv[0], &val1);
++  ecode1 = SWIG_AsVal_long(argv[0], &val1);
+   if (!SWIG_IsOK(ecode1)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "Xapian::MSetIterator::difference_type","Xapian::operator +", 1, argv[0] ));
+   } 
+@@ -15745,7 +15746,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -15817,7 +15818,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -16037,7 +16038,7 @@
+   Xapian::ESet::size_type arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -16048,7 +16049,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ESetIterator *","off_from_end", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ESetIterator * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::ESet::size_type","off_from_end", 2, argv[0] ));
+   } 
+@@ -16077,7 +16078,7 @@
+   }
+   arg1 = reinterpret_cast< Xapian::ESetIterator * >(argp1);
+   result = (Xapian::ESet::size_type) ((arg1)->off_from_end);
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -16918,7 +16919,7 @@
+ _wrap___add____SWIG_1(int argc, VALUE *argv, VALUE self) {
+   Xapian::ESetIterator::difference_type arg1 ;
+   Xapian::ESetIterator *arg2 = 0 ;
+-  int val1 ;
++  long val1 ;
+   int ecode1 = 0 ;
+   void *argp2 = 0 ;
+   int res2 = 0 ;
+@@ -16928,7 +16929,7 @@
+   if ((argc < 2) || (argc > 2)) {
+     rb_raise(rb_eArgError, "wrong # of arguments(%d for 2)",argc); SWIG_fail;
+   }
+-  ecode1 = SWIG_AsVal_int(argv[0], &val1);
++  ecode1 = SWIG_AsVal_long(argv[0], &val1);
+   if (!SWIG_IsOK(ecode1)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "Xapian::ESetIterator::difference_type","Xapian::operator +", 1, argv[0] ));
+   } 
+@@ -16970,7 +16971,7 @@
+   if (argc == 2) {
+     int _v = 0;
+     {
+-      int res = SWIG_AsVal_int(argv[0], NULL);
++      int res = SWIG_AsVal_long(argv[0], NULL);
+       _v = SWIG_CheckState(res);
+     }
+     if (_v) {
+@@ -16985,7 +16986,7 @@
+   if (argc == 2) {
+     int _v = 0;
+     {
+-      int res = SWIG_AsVal_int(argv[0], NULL);
++      int res = SWIG_AsVal_long(argv[0], NULL);
+       _v = SWIG_CheckState(res);
+     }
+     if (_v) {
+@@ -17087,7 +17088,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -17140,7 +17141,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -17151,7 +17152,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::RSet *","add_document", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::RSet * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","add_document", 2, argv[0] ));
+   } 
+@@ -17243,7 +17244,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -17267,7 +17268,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -17278,7 +17279,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::RSet *","remove_document", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::RSet * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","remove_document", 2, argv[0] ));
+   } 
+@@ -17370,7 +17371,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -17394,7 +17395,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   bool result;
+   VALUE vresult = Qnil;
+@@ -17407,7 +17408,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::RSet const *","contains", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::RSet * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","contains", 2, argv[0] ));
+   } 
+@@ -17503,7 +17504,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -17757,7 +17758,7 @@
+   int res1 = 0 ;
+   void *argp2 = 0 ;
+   int res2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -17776,7 +17777,7 @@
+     SWIG_exception_fail(SWIG_ValueError, Ruby_Format_TypeError("invalid null reference ", "Xapian::Query const &","set_query", 2, argv[0])); 
+   }
+   arg2 = reinterpret_cast< Xapian::Query * >(argp2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","set_query", 3, argv[1] ));
+   } 
+@@ -18132,7 +18133,7 @@
+   int res1 = 0 ;
+   unsigned int val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -18148,7 +18149,7 @@
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::valueno","set_collapse_key", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::valueno >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::doccount","set_collapse_key", 3, argv[1] ));
+   } 
+@@ -18243,7 +18244,7 @@
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -18784,11 +18785,11 @@
+   Xapian::MatchDecider *arg6 = (Xapian::MatchDecider *) 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   void *argp5 = 0 ;
+   int res5 = 0 ;
+@@ -18805,17 +18806,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_mset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::doccount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::doccount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 4, argv[2] ));
+   } 
+@@ -18855,11 +18856,11 @@
+   Xapian::RSet *arg5 = (Xapian::RSet *) 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   void *argp5 = 0 ;
+   int res5 = 0 ;
+@@ -18874,17 +18875,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_mset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::doccount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::doccount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 4, argv[2] ));
+   } 
+@@ -18918,11 +18919,11 @@
+   Xapian::doccount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   Xapian::MSet result;
+   VALUE vresult = Qnil;
+@@ -18935,17 +18936,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_mset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::doccount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::doccount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 4, argv[2] ));
+   } 
+@@ -18973,9 +18974,9 @@
+   Xapian::doccount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   Xapian::MSet result;
+   VALUE vresult = Qnil;
+@@ -18988,12 +18989,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_mset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::doccount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 3, argv[1] ));
+   } 
+@@ -19023,9 +19024,9 @@
+   Xapian::MatchDecider *arg5 = (Xapian::MatchDecider *) 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   void *argp4 = 0 ;
+   int res4 = 0 ;
+@@ -19042,12 +19043,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_mset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::doccount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 3, argv[1] ));
+   } 
+@@ -19086,9 +19087,9 @@
+   Xapian::RSet *arg4 = (Xapian::RSet *) 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   void *argp4 = 0 ;
+   int res4 = 0 ;
+@@ -19103,12 +19104,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_mset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::doccount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::doccount","get_mset", 3, argv[1] ));
+   } 
+@@ -19152,12 +19153,12 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -19173,12 +19174,12 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -19199,17 +19200,17 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+           {
+-            int res = SWIG_AsVal_unsigned_SS_int(argv[3], NULL);
++            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+             _v = SWIG_CheckState(res);
+           }
+           if (_v) {
+@@ -19226,12 +19227,12 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -19257,17 +19258,17 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+           {
+-            int res = SWIG_AsVal_unsigned_SS_int(argv[3], NULL);
++            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+             _v = SWIG_CheckState(res);
+           }
+           if (_v) {
+@@ -19289,17 +19290,17 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+           {
+-            int res = SWIG_AsVal_unsigned_SS_int(argv[3], NULL);
++            int res = SWIG_AsVal_unsigned_SS_long(argv[3], NULL);
+             _v = SWIG_CheckState(res);
+           }
+           if (_v) {
+@@ -19343,7 +19344,7 @@
+   double arg6 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19364,7 +19365,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19417,7 +19418,7 @@
+   Xapian::ExpandDecider *arg5 = (Xapian::ExpandDecider *) 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19436,7 +19437,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19483,7 +19484,7 @@
+   int arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19500,7 +19501,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19541,7 +19542,7 @@
+   Xapian::RSet *arg3 = 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19556,7 +19557,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19593,7 +19594,7 @@
+   Xapian::ExpandDecider *arg4 = (Xapian::ExpandDecider *) 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19610,7 +19611,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19655,7 +19656,7 @@
+   double arg7 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19678,7 +19679,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19737,7 +19738,7 @@
+   Xapian::ExpandDecider *arg6 = (Xapian::ExpandDecider *) 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19758,7 +19759,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19811,7 +19812,7 @@
+   double arg5 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -19830,7 +19831,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_eset", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_eset", 2, argv[0] ));
+   } 
+@@ -19887,7 +19888,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -19907,7 +19908,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -19932,7 +19933,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -19958,7 +19959,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -19989,7 +19990,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -20021,7 +20022,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -20058,7 +20059,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -20095,7 +20096,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -20153,7 +20154,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::TermIterator result;
+   VALUE vresult = Qnil;
+@@ -20166,7 +20167,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_matching_terms_begin", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","get_matching_terms_begin", 2, argv[0] ));
+   } 
+@@ -20193,7 +20194,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::TermIterator result;
+   VALUE vresult = Qnil;
+@@ -20206,7 +20207,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Enquire const *","get_matching_terms_end", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Enquire * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","get_matching_terms_end", 2, argv[0] ));
+   } 
+@@ -20294,7 +20295,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -20379,7 +20380,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -24935,7 +24936,7 @@
+   unsigned int arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   int val3 ;
+   int ecode3 = 0 ;
+@@ -24950,7 +24951,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::QueryParser *","set_max_expansion", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::QueryParser * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","set_max_expansion", 2, argv[0] ));
+   } 
+@@ -24987,7 +24988,7 @@
+   int arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   int val3 ;
+   int ecode3 = 0 ;
+@@ -25000,7 +25001,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::QueryParser *","set_max_expansion", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::QueryParser * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","set_max_expansion", 2, argv[0] ));
+   } 
+@@ -25031,7 +25032,7 @@
+   Xapian::termcount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -25042,7 +25043,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::QueryParser *","set_max_expansion", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::QueryParser * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","set_max_expansion", 2, argv[0] ));
+   } 
+@@ -25080,7 +25081,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -25095,7 +25096,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -25116,7 +25117,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -25153,7 +25154,7 @@
+   Xapian::termcount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -25164,7 +25165,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::QueryParser *","set_max_wildcard_expansion", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::QueryParser * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","set_max_wildcard_expansion", 2, argv[0] ));
+   } 
+@@ -26806,11 +26807,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -26823,17 +26824,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Weight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -26893,9 +26894,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -26908,12 +26909,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Weight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -27047,11 +27048,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -27064,17 +27065,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BoolWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BoolWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -27134,9 +27135,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -27149,12 +27150,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BoolWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BoolWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -27364,11 +27365,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -27381,17 +27382,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::TfIdfWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::TfIdfWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -27451,9 +27452,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -27466,12 +27467,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::TfIdfWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::TfIdfWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -27732,11 +27733,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -27749,17 +27750,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BM25Weight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BM25Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -27819,9 +27820,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -27834,12 +27835,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BM25Weight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BM25Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -28114,11 +28115,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -28131,17 +28132,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BM25PlusWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BM25PlusWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -28201,9 +28202,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -28216,12 +28217,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BM25PlusWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BM25PlusWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -28426,11 +28427,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -28443,17 +28444,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::TradWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::TradWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -28513,9 +28514,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -28528,12 +28529,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::TradWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::TradWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -28738,11 +28739,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -28755,17 +28756,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::InL2Weight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::InL2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -28825,9 +28826,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -28840,12 +28841,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::InL2Weight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::InL2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -29050,11 +29051,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -29067,17 +29068,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::IfB2Weight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::IfB2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -29137,9 +29138,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -29152,12 +29153,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::IfB2Weight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::IfB2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -29362,11 +29363,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -29379,17 +29380,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::IneB2Weight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::IneB2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -29449,9 +29450,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -29464,12 +29465,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::IneB2Weight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::IneB2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -29674,11 +29675,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -29691,17 +29692,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BB2Weight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BB2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -29761,9 +29762,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -29776,12 +29777,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::BB2Weight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::BB2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -29921,11 +29922,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -29938,17 +29939,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::DLHWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::DLHWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -30008,9 +30009,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -30023,12 +30024,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::DLHWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::DLHWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -30233,11 +30234,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -30250,17 +30251,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PL2Weight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PL2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -30320,9 +30321,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -30335,12 +30336,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PL2Weight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PL2Weight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -30559,11 +30560,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -30576,17 +30577,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PL2PlusWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PL2PlusWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -30646,9 +30647,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -30661,12 +30662,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PL2PlusWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PL2PlusWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -30806,11 +30807,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -30823,17 +30824,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::DPHWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::DPHWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -30893,9 +30894,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -30908,12 +30909,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::DPHWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::DPHWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -31331,11 +31332,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -31348,17 +31349,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::LMWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::LMWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -31418,9 +31419,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -31433,12 +31434,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::LMWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::LMWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -31615,11 +31616,11 @@
+   Xapian::termcount arg4 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+-  unsigned int val4 ;
++  unsigned long val4 ;
+   int ecode4 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -31632,17 +31633,17 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::CoordWeight const *","get_sumpart", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::CoordWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 3, argv[1] ));
+   } 
+   arg3 = static_cast< Xapian::termcount >(val3);
+-  ecode4 = SWIG_AsVal_unsigned_SS_int(argv[2], &val4);
++  ecode4 = SWIG_AsVal_unsigned_SS_long(argv[2], &val4);
+   if (!SWIG_IsOK(ecode4)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode4), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumpart", 4, argv[2] ));
+   } 
+@@ -31702,9 +31703,9 @@
+   Xapian::termcount arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   double result;
+   VALUE vresult = Qnil;
+@@ -31717,12 +31718,12 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::CoordWeight const *","get_sumextra", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::CoordWeight * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 2, argv[0] ));
+   } 
+   arg2 = static_cast< Xapian::termcount >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","get_sumextra", 3, argv[1] ));
+   } 
+@@ -32360,7 +32361,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -32405,7 +32406,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -32450,7 +32451,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -32601,7 +32602,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -32665,7 +32666,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -32680,7 +32681,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PostingSource *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","skip_to", 2, argv[0] ));
+   } 
+@@ -32723,7 +32724,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -32740,7 +32741,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::PostingSource *","check", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::PostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","check", 2, argv[0] ));
+   } 
+@@ -33123,7 +33124,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -33168,7 +33169,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -33213,7 +33214,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -33277,7 +33278,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -33292,7 +33293,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ValuePostingSource *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ValuePostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","skip_to", 2, argv[0] ));
+   } 
+@@ -33335,7 +33336,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -33352,7 +33353,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ValuePostingSource *","check", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ValuePostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","check", 2, argv[0] ));
+   } 
+@@ -33472,7 +33473,7 @@
+     rb_exc_raise(e.getError());
+     SWIG_fail;
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -33695,7 +33696,7 @@
+   Xapian::doccount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -33706,7 +33707,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ValuePostingSource *","set_termfreq_min", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ValuePostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","set_termfreq_min", 2, argv[0] ));
+   } 
+@@ -33732,7 +33733,7 @@
+   Xapian::doccount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -33743,7 +33744,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ValuePostingSource *","set_termfreq_est", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ValuePostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","set_termfreq_est", 2, argv[0] ));
+   } 
+@@ -33769,7 +33770,7 @@
+   Xapian::doccount arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -33780,7 +33781,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::ValuePostingSource *","set_termfreq_max", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::ValuePostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::doccount","set_termfreq_max", 2, argv[0] ));
+   } 
+@@ -34116,9 +34117,9 @@
+   Xapian::docid arg3 ;
+   unsigned int val1 ;
+   int ecode1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   const char *classname SWIGUNUSED = "Xapian::DecreasingValueWeightPostingSource";
+   Xapian::DecreasingValueWeightPostingSource *result = 0 ;
+@@ -34131,12 +34132,12 @@
+     SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "Xapian::valueno","DecreasingValueWeightPostingSource", 1, argv[0] ));
+   } 
+   arg1 = static_cast< Xapian::valueno >(val1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[1], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[1], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","DecreasingValueWeightPostingSource", 2, argv[1] ));
+   } 
+   arg2 = static_cast< Xapian::docid >(val2);
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[2], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[2], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::docid","DecreasingValueWeightPostingSource", 3, argv[2] ));
+   } 
+@@ -34163,7 +34164,7 @@
+   Xapian::docid arg2 ;
+   unsigned int val1 ;
+   int ecode1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   const char *classname SWIGUNUSED = "Xapian::DecreasingValueWeightPostingSource";
+   Xapian::DecreasingValueWeightPostingSource *result = 0 ;
+@@ -34176,7 +34177,7 @@
+     SWIG_exception_fail(SWIG_ArgError(ecode1), Ruby_Format_TypeError( "", "Xapian::valueno","DecreasingValueWeightPostingSource", 1, argv[0] ));
+   } 
+   arg1 = static_cast< Xapian::valueno >(val1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[1], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[1], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","DecreasingValueWeightPostingSource", 2, argv[1] ));
+   } 
+@@ -34272,7 +34273,7 @@
+     }
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -34288,12 +34289,12 @@
+     }
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -34461,7 +34462,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -34474,7 +34475,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::DecreasingValueWeightPostingSource *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::DecreasingValueWeightPostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","skip_to", 2, argv[0] ));
+   } 
+@@ -34506,7 +34507,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -34521,7 +34522,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::DecreasingValueWeightPostingSource *","check", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::DecreasingValueWeightPostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","check", 2, argv[0] ));
+   } 
+@@ -34968,7 +34969,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -35000,7 +35001,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -35032,7 +35033,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -35115,7 +35116,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -35128,7 +35129,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::FixedWeightPostingSource *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::FixedWeightPostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","skip_to", 2, argv[0] ));
+   } 
+@@ -35160,7 +35161,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -35175,7 +35176,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::FixedWeightPostingSource *","check", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::FixedWeightPostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","check", 2, argv[0] ));
+   } 
+@@ -35258,7 +35259,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -38579,7 +38580,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -38592,7 +38593,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::LatLongDistancePostingSource *","skip_to", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::LatLongDistancePostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","skip_to", 2, argv[0] ));
+   } 
+@@ -38624,7 +38625,7 @@
+   double arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   double val3 ;
+   int ecode3 = 0 ;
+@@ -38639,7 +38640,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::LatLongDistancePostingSource *","check", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::LatLongDistancePostingSource * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","check", 2, argv[0] ));
+   } 
+@@ -39875,7 +39876,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::TermIterator result;
+   VALUE vresult = Qnil;
+@@ -39888,7 +39889,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","termlist_begin", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","termlist_begin", 2, argv[0] ));
+   } 
+@@ -39915,7 +39916,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::TermIterator result;
+   VALUE vresult = Qnil;
+@@ -39928,7 +39929,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","termlist_end", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","termlist_end", 2, argv[0] ));
+   } 
+@@ -39980,7 +39981,7 @@
+   std::string *arg3 = 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   int res3 = SWIG_OLDOBJ ;
+   Xapian::PositionIterator result;
+@@ -39994,7 +39995,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","positionlist_begin", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","positionlist_begin", 2, argv[0] ));
+   } 
+@@ -40035,7 +40036,7 @@
+   std::string *arg3 = 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   int res3 = SWIG_OLDOBJ ;
+   Xapian::PositionIterator result;
+@@ -40049,7 +40050,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","positionlist_end", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","positionlist_end", 2, argv[0] ));
+   } 
+@@ -40328,7 +40329,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -40360,7 +40361,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -40501,7 +40502,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   if (SWIG_IsNewObj(res2)) delete arg2;
+   return vresult;
+ fail:
+@@ -40595,7 +40596,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   if (SWIG_IsNewObj(res2)) delete arg2;
+   return vresult;
+ fail:
+@@ -40637,7 +40638,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -40749,7 +40750,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -40781,7 +40782,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -40826,7 +40827,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   if (SWIG_IsNewObj(res2)) delete arg2;
+   return vresult;
+ fail:
+@@ -40913,7 +40914,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::termcount result;
+   VALUE vresult = Qnil;
+@@ -40926,7 +40927,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","get_doclength", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","get_doclength", 2, argv[0] ));
+   } 
+@@ -40940,7 +40941,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -40953,7 +40954,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::termcount result;
+   VALUE vresult = Qnil;
+@@ -40966,7 +40967,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","get_unique_terms", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","get_unique_terms", 2, argv[0] ));
+   } 
+@@ -40980,7 +40981,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -41022,7 +41023,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   Xapian::Document result;
+   VALUE vresult = Qnil;
+@@ -41035,7 +41036,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","get_document", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","get_document", 2, argv[0] ));
+   } 
+@@ -41063,7 +41064,7 @@
+   unsigned int arg3 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   unsigned int val3 ;
+   int ecode3 = 0 ;
+@@ -41078,7 +41079,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::Database const *","get_document", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::Database * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","get_document", 2, argv[0] ));
+   } 
+@@ -41122,7 +41123,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -41137,7 +41138,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -43478,7 +43479,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   return vresult;
+ fail:
+   return Qnil;
+@@ -43491,7 +43492,7 @@
+   Xapian::docid arg2 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   
+   if ((argc < 1) || (argc > 1)) {
+@@ -43502,7 +43503,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::WritableDatabase *","delete_document", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::WritableDatabase * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","delete_document", 2, argv[0] ));
+   } 
+@@ -43584,7 +43585,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -43622,7 +43623,7 @@
+   Xapian::Document *arg3 = 0 ;
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+-  unsigned int val2 ;
++  unsigned long val2 ;
+   int ecode2 = 0 ;
+   void *argp3 = 0 ;
+   int res3 = 0 ;
+@@ -43635,7 +43636,7 @@
+     SWIG_exception_fail(SWIG_ArgError(res1), Ruby_Format_TypeError( "", "Xapian::WritableDatabase *","replace_document", 1, self )); 
+   }
+   arg1 = reinterpret_cast< Xapian::WritableDatabase * >(argp1);
+-  ecode2 = SWIG_AsVal_unsigned_SS_int(argv[0], &val2);
++  ecode2 = SWIG_AsVal_unsigned_SS_long(argv[0], &val2);
+   if (!SWIG_IsOK(ecode2)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode2), Ruby_Format_TypeError( "", "Xapian::docid","replace_document", 2, argv[0] ));
+   } 
+@@ -43712,7 +43713,7 @@
+       SWIG_exception(code, msg.c_str());
+     }
+   }
+-  vresult = SWIG_From_unsigned_SS_int(static_cast< unsigned int >(result));
++  vresult = SWIG_From_unsigned_SS_long(static_cast< unsigned long >(result));
+   if (SWIG_IsNewObj(res2)) delete arg2;
+   return vresult;
+ fail:
+@@ -43739,7 +43740,7 @@
+     _v = SWIG_CheckState(res);
+     if (_v) {
+       {
+-        int res = SWIG_AsVal_unsigned_SS_int(argv[1], NULL);
++        int res = SWIG_AsVal_unsigned_SS_long(argv[1], NULL);
+         _v = SWIG_CheckState(res);
+       }
+       if (_v) {
+@@ -43788,7 +43789,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -43810,7 +43811,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","add_spelling", 3, argv[1] ));
+   } 
+@@ -43910,7 +43911,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -43937,7 +43938,7 @@
+   void *argp1 = 0 ;
+   int res1 = 0 ;
+   int res2 = SWIG_OLDOBJ ;
+-  unsigned int val3 ;
++  unsigned long val3 ;
+   int ecode3 = 0 ;
+   
+   if ((argc < 2) || (argc > 2)) {
+@@ -43959,7 +43960,7 @@
+     }
+     arg2 = ptr;
+   }
+-  ecode3 = SWIG_AsVal_unsigned_SS_int(argv[1], &val3);
++  ecode3 = SWIG_AsVal_unsigned_SS_long(argv[1], &val3);
+   if (!SWIG_IsOK(ecode3)) {
+     SWIG_exception_fail(SWIG_ArgError(ecode3), Ruby_Format_TypeError( "", "Xapian::termcount","remove_spelling", 3, argv[1] ));
+   } 
+@@ -44059,7 +44060,7 @@
+       _v = SWIG_CheckState(res);
+       if (_v) {
+         {
+-          int res = SWIG_AsVal_unsigned_SS_int(argv[2], NULL);
++          int res = SWIG_AsVal_unsigned_SS_long(argv[2], NULL);
+           _v = SWIG_CheckState(res);
+         }
+         if (_v) {
+@@ -45885,7 +45886,8 @@
+ static swig_type_info _swigt__p_double = {"_p_double", "Xapian::doclength *|Xapian::weight *|double *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_feature_flag = {"_p_feature_flag", "feature_flag *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_flags = {"_p_flags", "flags *", 0, 0, (void*)0, 0};
+-static swig_type_info _swigt__p_int = {"_p_int", "Xapian::doccount_diff *|Xapian::percent *|Xapian::termcount_diff *|Xapian::termpos_diff *|Xapian::valueno_diff *|int *", 0, 0, (void*)0, 0};
++static swig_type_info _swigt__p_int = {"_p_int", "Xapian::percent *|Xapian::valueno_diff *|int *", 0, 0, (void*)0, 0};
++static swig_type_info _swigt__p_long = {"_p_long", "Xapian::doccount_diff *|Xapian::termcount_diff *|Xapian::termpos_diff *|long *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_reference = {"_p_reference", "reference *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_std__string = {"_p_std__string", "std::string *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_stem_strategy = {"_p_stem_strategy", "stem_strategy *", 0, 0, (void*)0, 0};
+@@ -45894,8 +45896,8 @@
+ static swig_type_info _swigt__p_swig__GC_VALUE = {"_p_swig__GC_VALUE", "swig::GC_VALUE *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_swig__Iterator = {"_p_swig__Iterator", "swig::Iterator *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_type_smoothing = {"_p_type_smoothing", "type_smoothing *", 0, 0, (void*)0, 0};
+-static swig_type_info _swigt__p_unsigned_int = {"_p_unsigned_int", "Xapian::doccount *|Xapian::docid *|Xapian::termcount *|Xapian::termpos *|Xapian::timeout *|Xapian::valueno *|unsigned int *", 0, 0, (void*)0, 0};
+-static swig_type_info _swigt__p_unsigned_long = {"_p_unsigned_long", "Xapian::rev *|Xapian::totallength *|unsigned long *", 0, 0, (void*)0, 0};
++static swig_type_info _swigt__p_unsigned_int = {"_p_unsigned_int", "Xapian::timeout *|Xapian::valueno *|unsigned int *", 0, 0, (void*)0, 0};
++static swig_type_info _swigt__p_unsigned_long = {"_p_unsigned_long", "Xapian::doccount *|Xapian::docid *|Xapian::rev *|Xapian::termcount *|Xapian::termpos *|Xapian::totallength *|unsigned long *", 0, 0, (void*)0, 0};
+ static swig_type_info _swigt__p_void = {"_p_void", "VALUE|void *", 0, 0, (void*)0, 0};
+ 
+ static swig_type_info *swig_type_initial[] = {
+@@ -45976,6 +45978,7 @@
+   &_swigt__p_feature_flag,
+   &_swigt__p_flags,
+   &_swigt__p_int,
++  &_swigt__p_long,
+   &_swigt__p_reference,
+   &_swigt__p_std__string,
+   &_swigt__p_stem_strategy,
+@@ -46066,6 +46069,7 @@
+ static swig_cast_info _swigc__p_feature_flag[] = {  {&_swigt__p_feature_flag, 0, 0, 0},{0, 0, 0, 0}};
+ static swig_cast_info _swigc__p_flags[] = {  {&_swigt__p_flags, 0, 0, 0},{0, 0, 0, 0}};
+ static swig_cast_info _swigc__p_int[] = {  {&_swigt__p_int, 0, 0, 0},{0, 0, 0, 0}};
++static swig_cast_info _swigc__p_long[] = {  {&_swigt__p_long, 0, 0, 0},{0, 0, 0, 0}};
+ static swig_cast_info _swigc__p_reference[] = {  {&_swigt__p_reference, 0, 0, 0},{0, 0, 0, 0}};
+ static swig_cast_info _swigc__p_std__string[] = {  {&_swigt__p_std__string, 0, 0, 0},{0, 0, 0, 0}};
+ static swig_cast_info _swigc__p_stem_strategy[] = {  {&_swigt__p_stem_strategy, 0, 0, 0},{0, 0, 0, 0}};
+@@ -46156,6 +46160,7 @@
+   _swigc__p_feature_flag,
+   _swigc__p_flags,
+   _swigc__p_int,
++  _swigc__p_long,
+   _swigc__p_reference,
+   _swigc__p_std__string,
+   _swigc__p_stem_strategy,
