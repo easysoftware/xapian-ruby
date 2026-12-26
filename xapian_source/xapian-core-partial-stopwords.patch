@@ -1,0 +1,68 @@
+--- a/queryparser/queryparser.lemony
++++ b/queryparser/queryparser.lemony
+@@ -496,11 +496,11 @@
+ 	// Combine with OP_OR, and apply OP_SYNONYM afterwards.
+ 	subqs_partial.push_back(Query(Query::OP_WILDCARD, root, max, max_type,
+ 				      Query::OP_OR));
+-	if (!state->is_stopword(this)) {
+-	    // Add the term, as it would normally be handled, as an alternative
+-	    // (unless it is a stopword).
+-	    subqs_full.push_back(Query(make_term(prefix), 1, pos));
+-	}
++	// Add the term, as it would normally be handled, as an alternative.
++	// Also for a stopword: the wildcard does not find "change" for
++	// "changes", and it can have more completions than its limit.  The
++	// number of lines here is kept for the #line directives.
++	subqs_full.push_back(Query(make_term(prefix), 1, pos));
+     }
+     Query * q = new Query(Query::OP_OR,
+ 			  Query(Query::OP_SYNONYM,
+--- a/queryparser/queryparser_internal.cc
++++ b/queryparser/queryparser_internal.cc
+@@ -525,11 +525,11 @@
+ 	// Combine with OP_OR, and apply OP_SYNONYM afterwards.
+ 	subqs_partial.push_back(Query(Query::OP_WILDCARD, root, max, max_type,
+ 				      Query::OP_OR));
+-	if (!state->is_stopword(this)) {
+-	    // Add the term, as it would normally be handled, as an alternative
+-	    // (unless it is a stopword).
+-	    subqs_full.push_back(Query(make_term(prefix), 1, pos));
+-	}
++	// Add the term, as it would normally be handled, as an alternative.
++	// Also for a stopword: the wildcard does not find "change" for
++	// "changes", and it can have more completions than its limit.  The
++	// number of lines here is kept for the #line directives.
++	subqs_full.push_back(Query(make_term(prefix), 1, pos));
+     }
+     Query * q = new Query(Query::OP_OR,
+ 			  Query(Query::OP_SYNONYM,
+--- a/tests/api_queryparser.cc
++++ b/tests/api_queryparser.cc
+@@ -1238,22 +1238,22 @@
+     qobj = qp.parse_query("double:partial", Xapian::QueryParser::FLAG_PARTIAL);
+     TEST_STRINGS_EQUAL(qobj.get_description(), "Query(((WILDCARD OR XONEpartial SYNONYM WILDCARD OR XTWOpartial) OR (XONEpartial@1 SYNONYM XTWOpartial@1)))");
+ 
+-    // Check that the partial term isn't included if it's a stopword.  Feature
+-    // test for behavioural change in 1.4.31.
++    // Check that the partial term is included even if it's a stopword.
++    // Xapian 1.4.31 leaves it out.
+     static const char * const stopwords[] = { "a", "an", "the" };
+     Xapian::SimpleStopper stop(stopwords, stopwords + 3);
+     qp.set_stopper(&stop);
+     qp.set_stemming_strategy(Xapian::QueryParser::STEM_SOME);
+     qobj = qp.parse_query("a", Xapian::QueryParser::FLAG_PARTIAL);
+-    TEST_STRINGS_EQUAL(qobj.get_description(), "Query(WILDCARD SYNONYM a)");
++    TEST_STRINGS_EQUAL(qobj.get_description(), "Query((WILDCARD SYNONYM a OR Za@1))");
+     qobj = qp.parse_query("an", Xapian::QueryParser::FLAG_PARTIAL);
+-    TEST_STRINGS_EQUAL(qobj.get_description(), "Query(WILDCARD SYNONYM an)");
++    TEST_STRINGS_EQUAL(qobj.get_description(), "Query((WILDCARD SYNONYM an OR Zan@1))");
+     qobj = qp.parse_query("ant", Xapian::QueryParser::FLAG_PARTIAL);
+     TEST_STRINGS_EQUAL(qobj.get_description(), "Query((WILDCARD SYNONYM ant OR Zant@1))");
+     qobj = qp.parse_query("th", Xapian::QueryParser::FLAG_PARTIAL);
+     TEST_STRINGS_EQUAL(qobj.get_description(), "Query((WILDCARD SYNONYM th OR Zth@1))");
+     qobj = qp.parse_query("the", Xapian::QueryParser::FLAG_PARTIAL);
+-    TEST_STRINGS_EQUAL(qobj.get_description(), "Query(WILDCARD SYNONYM the)");
++    TEST_STRINGS_EQUAL(qobj.get_description(), "Query((WILDCARD SYNONYM the OR Zthe@1))");
+     qobj = qp.parse_query("theo", Xapian::QueryParser::FLAG_PARTIAL);
+     TEST_STRINGS_EQUAL(qobj.get_description(), "Query((WILDCARD SYNONYM theo OR Ztheo@1))");
+ }
