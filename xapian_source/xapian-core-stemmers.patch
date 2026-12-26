@@ -1,0 +1,4652 @@
+--- a/Makefile.in
++++ b/Makefile.in
+@@ -488,42 +488,44 @@
+ 	geospatial/latlong_metrics.cc \
+ 	geospatial/latlong_posting_source.cc languages/arabic.cc \
+ 	languages/armenian.cc languages/basque.cc languages/catalan.cc \
+-	languages/danish.cc languages/dutch.cc languages/english.cc \
+-	languages/earlyenglish.cc languages/finnish.cc \
+-	languages/french.cc languages/german2.cc languages/german.cc \
+-	languages/hungarian.cc languages/indonesian.cc \
+-	languages/irish.cc languages/italian.cc \
+-	languages/kraaij_pohlmann.cc languages/lithuanian.cc \
+-	languages/lovins.cc languages/nepali.cc languages/norwegian.cc \
++	languages/czech.cc languages/danish.cc languages/dutch.cc \
++	languages/english.cc languages/earlyenglish.cc \
++	languages/finnish.cc languages/french.cc languages/german2.cc \
++	languages/german.cc languages/hungarian.cc \
++	languages/indonesian.cc languages/irish.cc \
++	languages/italian.cc languages/kraaij_pohlmann.cc \
++	languages/lithuanian.cc languages/lovins.cc \
++	languages/nepali.cc languages/norwegian.cc languages/polish.cc \
+ 	languages/porter.cc languages/portuguese.cc \
+-	languages/romanian.cc languages/russian.cc \
++	languages/romanian.cc languages/russian.cc languages/slovak.cc \
+ 	languages/spanish.cc languages/swedish.cc languages/tamil.cc \
+ 	languages/turkish.cc languages/arabic.h languages/armenian.h \
+-	languages/basque.h languages/catalan.h languages/danish.h \
+-	languages/dutch.h languages/english.h languages/earlyenglish.h \
+-	languages/finnish.h languages/french.h languages/german2.h \
+-	languages/german.h languages/hungarian.h \
+-	languages/indonesian.h languages/irish.h languages/italian.h \
+-	languages/kraaij_pohlmann.h languages/lithuanian.h \
+-	languages/lovins.h languages/nepali.h languages/norwegian.h \
+-	languages/porter.h languages/portuguese.h languages/romanian.h \
+-	languages/russian.h languages/spanish.h languages/swedish.h \
+-	languages/tamil.h languages/turkish.h languages/stem.cc \
+-	languages/steminternal.cc matcher/remotesubmatch.cc \
+-	matcher/andmaybepostlist.cc matcher/andnotpostlist.cc \
+-	matcher/branchpostlist.cc matcher/collapser.cc \
+-	matcher/exactphrasepostlist.cc matcher/externalpostlist.cc \
+-	matcher/localsubmatch.cc matcher/maxpostlist.cc \
+-	matcher/mergepostlist.cc matcher/msetcmp.cc \
+-	matcher/msetpostlist.cc matcher/multiandpostlist.cc \
+-	matcher/multimatch.cc matcher/multixorpostlist.cc \
+-	matcher/nearpostlist.cc matcher/orpositionlist.cc \
+-	matcher/orpospostlist.cc matcher/orpostlist.cc \
+-	matcher/phrasepostlist.cc matcher/selectpostlist.cc \
+-	matcher/synonympostlist.cc matcher/valuegepostlist.cc \
+-	matcher/valuerangepostlist.cc matcher/valuestreamdocument.cc \
+-	net/length.cc net/serialise.cc net/progclient.cc \
+-	net/remoteconnection.cc net/remoteserver.cc \
++	languages/basque.h languages/catalan.h languages/czech.h \
++	languages/danish.h languages/dutch.h languages/english.h \
++	languages/earlyenglish.h languages/finnish.h \
++	languages/french.h languages/german2.h languages/german.h \
++	languages/hungarian.h languages/indonesian.h languages/irish.h \
++	languages/italian.h languages/kraaij_pohlmann.h \
++	languages/lithuanian.h languages/lovins.h languages/nepali.h \
++	languages/norwegian.h languages/polish.h languages/porter.h \
++	languages/portuguese.h languages/romanian.h \
++	languages/russian.h languages/slovak.h languages/spanish.h \
++	languages/swedish.h languages/tamil.h languages/turkish.h \
++	languages/stem.cc languages/steminternal.cc \
++	matcher/remotesubmatch.cc matcher/andmaybepostlist.cc \
++	matcher/andnotpostlist.cc matcher/branchpostlist.cc \
++	matcher/collapser.cc matcher/exactphrasepostlist.cc \
++	matcher/externalpostlist.cc matcher/localsubmatch.cc \
++	matcher/maxpostlist.cc matcher/mergepostlist.cc \
++	matcher/msetcmp.cc matcher/msetpostlist.cc \
++	matcher/multiandpostlist.cc matcher/multimatch.cc \
++	matcher/multixorpostlist.cc matcher/nearpostlist.cc \
++	matcher/orpositionlist.cc matcher/orpospostlist.cc \
++	matcher/orpostlist.cc matcher/phrasepostlist.cc \
++	matcher/selectpostlist.cc matcher/synonympostlist.cc \
++	matcher/valuegepostlist.cc matcher/valuerangepostlist.cc \
++	matcher/valuestreamdocument.cc net/length.cc net/serialise.cc \
++	net/progclient.cc net/remoteconnection.cc net/remoteserver.cc \
+ 	net/remotetcpclient.cc net/remotetcpserver.cc \
+ 	net/replicatetcpclient.cc net/replicatetcpserver.cc \
+ 	net/serialise-error.cc net/tcpclient.cc net/tcpserver.cc \
+@@ -610,18 +612,18 @@
+ @BUILD_BACKEND_CHERT_OR_GLASS_TRUE@am__objects_12 = common/compression_stream.lo
+ @BUILD_BACKEND_REMOTE_TRUE@am__objects_13 = common/socket_utils.lo
+ am__objects_14 = languages/arabic.lo languages/armenian.lo \
+-	languages/basque.lo languages/catalan.lo languages/danish.lo \
+-	languages/dutch.lo languages/english.lo \
++	languages/basque.lo languages/catalan.lo languages/czech.lo \
++	languages/danish.lo languages/dutch.lo languages/english.lo \
+ 	languages/earlyenglish.lo languages/finnish.lo \
+ 	languages/french.lo languages/german2.lo languages/german.lo \
+ 	languages/hungarian.lo languages/indonesian.lo \
+ 	languages/irish.lo languages/italian.lo \
+ 	languages/kraaij_pohlmann.lo languages/lithuanian.lo \
+ 	languages/lovins.lo languages/nepali.lo languages/norwegian.lo \
+-	languages/porter.lo languages/portuguese.lo \
+-	languages/romanian.lo languages/russian.lo \
+-	languages/spanish.lo languages/swedish.lo languages/tamil.lo \
+-	languages/turkish.lo
++	languages/polish.lo languages/porter.lo \
++	languages/portuguese.lo languages/romanian.lo \
++	languages/russian.lo languages/slovak.lo languages/spanish.lo \
++	languages/swedish.lo languages/tamil.lo languages/turkish.lo
+ am__objects_15 =
+ am__objects_16 = $(am__objects_14) $(am__objects_15)
+ @BUILD_BACKEND_REMOTE_TRUE@am__objects_17 = matcher/remotesubmatch.lo
+@@ -927,7 +929,8 @@
+ 	languages/$(DEPDIR)/arabic.Plo \
+ 	languages/$(DEPDIR)/armenian.Plo \
+ 	languages/$(DEPDIR)/basque.Plo languages/$(DEPDIR)/catalan.Plo \
+-	languages/$(DEPDIR)/danish.Plo languages/$(DEPDIR)/dutch.Plo \
++	languages/$(DEPDIR)/czech.Plo languages/$(DEPDIR)/danish.Plo \
++	languages/$(DEPDIR)/dutch.Plo \
+ 	languages/$(DEPDIR)/earlyenglish.Plo \
+ 	languages/$(DEPDIR)/english.Plo \
+ 	languages/$(DEPDIR)/finnish.Plo languages/$(DEPDIR)/french.Plo \
+@@ -939,10 +942,10 @@
+ 	languages/$(DEPDIR)/lithuanian.Plo \
+ 	languages/$(DEPDIR)/lovins.Plo languages/$(DEPDIR)/nepali.Plo \
+ 	languages/$(DEPDIR)/norwegian.Plo \
+-	languages/$(DEPDIR)/porter.Plo \
++	languages/$(DEPDIR)/polish.Plo languages/$(DEPDIR)/porter.Plo \
+ 	languages/$(DEPDIR)/portuguese.Plo \
+ 	languages/$(DEPDIR)/romanian.Plo \
+-	languages/$(DEPDIR)/russian.Plo \
++	languages/$(DEPDIR)/russian.Plo languages/$(DEPDIR)/slovak.Plo \
+ 	languages/$(DEPDIR)/spanish.Plo languages/$(DEPDIR)/stem.Plo \
+ 	languages/$(DEPDIR)/steminternal.Plo \
+ 	languages/$(DEPDIR)/swedish.Plo languages/$(DEPDIR)/tamil.Plo \
+@@ -1733,6 +1736,7 @@
+ 	languages/armenian.sbl\
+ 	languages/basque.sbl\
+ 	languages/catalan.sbl\
++	languages/czech.sbl\
+ 	languages/danish.sbl\
+ 	languages/dutch.sbl\
+ 	languages/english.sbl\
+@@ -1750,10 +1754,12 @@
+ 	languages/lovins.sbl\
+ 	languages/nepali.sbl\
+ 	languages/norwegian.sbl\
++	languages/polish.sbl\
+ 	languages/porter.sbl\
+ 	languages/portuguese.sbl\
+ 	languages/romanian.sbl\
+ 	languages/russian.sbl\
++	languages/slovak.sbl\
+ 	languages/spanish.sbl\
+ 	languages/swedish.sbl\
+ 	languages/tamil.sbl\
+@@ -1814,15 +1820,15 @@
+ 	@for dep in $?; do \
+ 	  case '$(am__configure_deps)' in \
+ 	    *$$dep*) \
+-	      echo ' cd $(srcdir) && $(AUTOMAKE) --gnu'; \
+-	      $(am__cd) $(srcdir) && $(AUTOMAKE) --gnu \
++	      echo ' cd $(srcdir) && $(AUTOMAKE) --foreign'; \
++	      $(am__cd) $(srcdir) && $(AUTOMAKE) --foreign \
+ 		&& exit 0; \
+ 	      exit 1;; \
+ 	  esac; \
+ 	done; \
+-	echo ' cd $(top_srcdir) && $(AUTOMAKE) --gnu Makefile'; \
++	echo ' cd $(top_srcdir) && $(AUTOMAKE) --foreign Makefile'; \
+ 	$(am__cd) $(top_srcdir) && \
+-	  $(AUTOMAKE) --gnu Makefile
++	  $(AUTOMAKE) --foreign Makefile
+ Makefile: $(srcdir)/Makefile.in $(top_builddir)/config.status
+ 	@case '$?' in \
+ 	  *config.status*) \
+@@ -2309,6 +2315,8 @@
+ 	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/catalan.lo: languages/$(am__dirstamp) \
+ 	languages/$(DEPDIR)/$(am__dirstamp)
++languages/czech.lo: languages/$(am__dirstamp) \
++	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/danish.lo: languages/$(am__dirstamp) \
+ 	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/dutch.lo: languages/$(am__dirstamp) \
+@@ -2343,6 +2351,8 @@
+ 	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/norwegian.lo: languages/$(am__dirstamp) \
+ 	languages/$(DEPDIR)/$(am__dirstamp)
++languages/polish.lo: languages/$(am__dirstamp) \
++	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/porter.lo: languages/$(am__dirstamp) \
+ 	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/portuguese.lo: languages/$(am__dirstamp) \
+@@ -2351,6 +2361,8 @@
+ 	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/russian.lo: languages/$(am__dirstamp) \
+ 	languages/$(DEPDIR)/$(am__dirstamp)
++languages/slovak.lo: languages/$(am__dirstamp) \
++	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/spanish.lo: languages/$(am__dirstamp) \
+ 	languages/$(DEPDIR)/$(am__dirstamp)
+ languages/swedish.lo: languages/$(am__dirstamp) \
+@@ -2908,6 +2920,7 @@
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/armenian.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/basque.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/catalan.Plo@am__quote@ # am--include-marker
++@AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/czech.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/danish.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/dutch.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/earlyenglish.Plo@am__quote@ # am--include-marker
+@@ -2925,10 +2938,12 @@
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/lovins.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/nepali.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/norwegian.Plo@am__quote@ # am--include-marker
++@AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/polish.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/porter.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/portuguese.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/romanian.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/russian.Plo@am__quote@ # am--include-marker
++@AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/slovak.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/spanish.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/stem.Plo@am__quote@ # am--include-marker
+ @AMDEP_TRUE@@am__include@ @am__quote@languages/$(DEPDIR)/steminternal.Plo@am__quote@ # am--include-marker
+@@ -4045,6 +4060,7 @@
+ 	-rm -f languages/$(DEPDIR)/armenian.Plo
+ 	-rm -f languages/$(DEPDIR)/basque.Plo
+ 	-rm -f languages/$(DEPDIR)/catalan.Plo
++	-rm -f languages/$(DEPDIR)/czech.Plo
+ 	-rm -f languages/$(DEPDIR)/danish.Plo
+ 	-rm -f languages/$(DEPDIR)/dutch.Plo
+ 	-rm -f languages/$(DEPDIR)/earlyenglish.Plo
+@@ -4062,10 +4078,12 @@
+ 	-rm -f languages/$(DEPDIR)/lovins.Plo
+ 	-rm -f languages/$(DEPDIR)/nepali.Plo
+ 	-rm -f languages/$(DEPDIR)/norwegian.Plo
++	-rm -f languages/$(DEPDIR)/polish.Plo
+ 	-rm -f languages/$(DEPDIR)/porter.Plo
+ 	-rm -f languages/$(DEPDIR)/portuguese.Plo
+ 	-rm -f languages/$(DEPDIR)/romanian.Plo
+ 	-rm -f languages/$(DEPDIR)/russian.Plo
++	-rm -f languages/$(DEPDIR)/slovak.Plo
+ 	-rm -f languages/$(DEPDIR)/spanish.Plo
+ 	-rm -f languages/$(DEPDIR)/stem.Plo
+ 	-rm -f languages/$(DEPDIR)/steminternal.Plo
+@@ -4353,6 +4371,7 @@
+ 	-rm -f languages/$(DEPDIR)/armenian.Plo
+ 	-rm -f languages/$(DEPDIR)/basque.Plo
+ 	-rm -f languages/$(DEPDIR)/catalan.Plo
++	-rm -f languages/$(DEPDIR)/czech.Plo
+ 	-rm -f languages/$(DEPDIR)/danish.Plo
+ 	-rm -f languages/$(DEPDIR)/dutch.Plo
+ 	-rm -f languages/$(DEPDIR)/earlyenglish.Plo
+@@ -4370,10 +4389,12 @@
+ 	-rm -f languages/$(DEPDIR)/lovins.Plo
+ 	-rm -f languages/$(DEPDIR)/nepali.Plo
+ 	-rm -f languages/$(DEPDIR)/norwegian.Plo
++	-rm -f languages/$(DEPDIR)/polish.Plo
+ 	-rm -f languages/$(DEPDIR)/porter.Plo
+ 	-rm -f languages/$(DEPDIR)/portuguese.Plo
+ 	-rm -f languages/$(DEPDIR)/romanian.Plo
+ 	-rm -f languages/$(DEPDIR)/russian.Plo
++	-rm -f languages/$(DEPDIR)/slovak.Plo
+ 	-rm -f languages/$(DEPDIR)/spanish.Plo
+ 	-rm -f languages/$(DEPDIR)/stem.Plo
+ 	-rm -f languages/$(DEPDIR)/steminternal.Plo
+--- a/include/xapian/constinfo.h
++++ b/include/xapian/constinfo.h
+@@ -33,7 +33,7 @@
+     char str[8];
+     unsigned stemmer_name_len;
+     // FIXME: We don't want to fix the size of this in the API headers.
+-    char stemmer_data[256];
++    char stemmer_data[512];
+ };
+ 
+ /** @private @internal
+--- a/languages/Makefile.mk
++++ b/languages/Makefile.mk
+@@ -12,6 +12,7 @@
+ 	languages/armenian.sbl\
+ 	languages/basque.sbl\
+ 	languages/catalan.sbl\
++	languages/czech.sbl\
+ 	languages/danish.sbl\
+ 	languages/dutch.sbl\
+ 	languages/english.sbl\
+@@ -29,10 +30,12 @@
+ 	languages/lovins.sbl\
+ 	languages/nepali.sbl\
+ 	languages/norwegian.sbl\
++	languages/polish.sbl\
+ 	languages/porter.sbl\
+ 	languages/portuguese.sbl\
+ 	languages/romanian.sbl\
+ 	languages/russian.sbl\
++	languages/slovak.sbl\
+ 	languages/spanish.sbl\
+ 	languages/swedish.sbl\
+ 	languages/tamil.sbl\
+--- a/languages/allsnowballheaders.h
++++ b/languages/allsnowballheaders.h
+@@ -1,7 +1,7 @@
+ /** @file
+  *  @brief Include headers for all Snowball stemmers
+  */
+-/* Warning: This file is generated by ./languages/collate-sbl - do not modify directly! */
++/* Warning: This file is generated by languages/collate-sbl - do not modify directly! */
+ /* Copyright (C) 2007,2012,2013,2015 Olly Betts
+  *
+  * This program is free software; you can redistribute it and/or
+@@ -26,6 +26,7 @@
+ #include "armenian.h"
+ #include "basque.h"
+ #include "catalan.h"
++#include "czech.h"
+ #include "danish.h"
+ #include "dutch.h"
+ #include "earlyenglish.h"
+@@ -43,10 +44,12 @@
+ #include "lovins.h"
+ #include "nepali.h"
+ #include "norwegian.h"
++#include "polish.h"
+ #include "porter.h"
+ #include "portuguese.h"
+ #include "romanian.h"
+ #include "russian.h"
++#include "slovak.h"
+ #include "spanish.h"
+ #include "swedish.h"
+ #include "tamil.h"
+--- a/languages/czech.cc
++++ b/languages/czech.cc
+@@ -0,0 +1,998 @@
++/* Generated by Snowball 2.0.0 - https://snowballstem.org/ */
++
++
++#include <config.h>
++#include <limits.h>
++#include "czech.h"
++
++static const symbol s_pool[] = {
++#define s_0_0 0
++'c', 'e',
++#define s_0_1 2
++'z', 'e',
++#define s_0_2 4
++0xC5, 0xBE, 'e',
++#define s_0_3 7
++'c', 'i',
++#define s_0_4 9
++0xC4, 0x8D, 't', 'i',
++#define s_0_5 13
++0xC5, 0xA1, 't', 'i',
++#define s_0_6 17
++'z', 'i',
++#define s_0_7 19
++0xC4, 0x8D, 'i',
++#define s_0_8 22
++0xC5, 0xBE, 'i',
++#define s_0_9 s_0_4
++#define s_0_10 25
++0xC4, 0x8D, 't', 0xC4, 0x9B,
++#define s_0_11 30
++0xC5, 0xA1, 't', 0xC4, 0x9B,
++#define s_0_12 35
++0xC4, 0x8D, 't', 0xC3, 0xA9,
++#define s_0_13 40
++0xC5, 0xA1, 't', 0xC3, 0xA9,
++#define s_1_0 45
++'i', 'n',
++#define s_1_1 47
++'o', 'v',
++#define s_1_2 49
++0xC5, 0xAF, 'v',
++#define s_2_0 (s_2_1 + 2)
++#define s_2_1 52
++'a', 'm', 'a',
++#define s_2_2 55
++'a', 't', 'a',
++#define s_2_3 (s_2_4 + 3)
++#define s_2_4 s_2_21
++#define s_2_5 (s_2_6 + 2)
++#define s_2_6 58
++'a', 't', 'e', 'c', 'h',
++#define s_2_7 63
++'i', 'c', 'h',
++#define s_2_8 66
++0xC3, 0xA1, 'c', 'h',
++#define s_2_9 70
++0xC3, 0xAD, 'c', 'h',
++#define s_2_10 74
++0xC3, 0xBD, 'c', 'h',
++#define s_2_11 s_2_7
++#define s_2_12 (s_2_13 + 1)
++#define s_2_13 78
++'a', 'm', 'i',
++#define s_2_14 81
++'e', 'm', 'i',
++#define s_2_15 84
++0xC4, 0x9B, 'm', 'i',
++#define s_2_16 88
++0xC3, 0xAD, 'm', 'i',
++#define s_2_17 92
++0xC3, 0xBD, 'm', 'i',
++#define s_2_18 96
++0xC4, 0x9B, 't', 'i',
++#define s_2_19 100
++'o', 'v', 'i',
++#define s_2_20 s_2_14
++#define s_2_21 103
++0xC4, 0x9B, 't', 'e', 'm',
++#define s_2_22 108
++0xC3, 0xA1, 'm',
++#define s_2_23 s_2_37
++#define s_2_24 s_2_16
++#define s_2_25 111
++'a', 't', 0xC5, 0xAF, 'm',
++#define s_2_26 s_2_17
++#define s_2_27 s_2_19
++#define s_2_28 116
++'i', 'h', 'o',
++#define s_2_29 119
++0xC3, 0xA9, 'h', 'o',
++#define s_2_30 123
++0xC3, 0xAD, 'h', 'o',
++#define s_2_31 127
++'e', 's',
++#define s_2_32 129
++'o', 's',
++#define s_2_33 131
++'u', 's',
++#define s_2_34 s_2_2
++#define s_2_35 s_2_33
++#define s_2_36 133
++'i', 'm', 'u',
++#define s_2_37 136
++0xC3, 0xA9, 'm', 'u',
++#define s_2_38 140
++'o', 'u',
++#define s_2_39 (s_2_40 + 2)
++#define s_2_40 142
++'a', 't', 'y',
++#define s_2_41 s_2_4
++#define s_2_42 s_2_8
++#define s_2_43 s_2_23
++#define s_2_44 145
++'o', 'v', 0xC3, 0xA9,
++#define s_2_45 s_2_9
++#define s_2_46 (s_2_25 + 2)
++#define s_2_47 s_2_10
++#define s_3_0 s_3_4
++#define s_3_1 149
++'i', 't', 'b',
++#define s_3_2 (s_3_3 + 2)
++#define s_3_3 (s_3_4 + 2)
++#define s_3_4 152
++'o', 'b', 'i', 'n', 'e', 'c',
++#define s_3_5 158
++'o', 'v', 'e', 'c',
++#define s_3_6 (s_3_7 + 2)
++#define s_3_7 162
++'e', 'n', 'i', 'c',
++#define s_3_8 166
++'o', 'c', 'h',
++#define s_3_9 169
++0xC3, 0xA1, 's', 'e', 'k',
++#define s_3_10 174
++'n', 'k',
++#define s_3_11 (s_3_12 + 2)
++#define s_3_12 176
++'o', 'v', 'i', 's', 'k',
++#define s_3_13 181
++'t', 'k',
++#define s_3_14 183
++'v', 'k',
++#define s_3_15 185
++0xC4, 0x8D, 'k',
++#define s_3_16 188
++'i', 0xC5, 0xA1, 'k',
++#define s_3_17 192
++'u', 0xC5, 0xA1, 'k',
++#define s_3_18 (s_3_19 + 2)
++#define s_3_19 196
++'o', 'v', 'n', 0xC3, 0xAD, 'k',
++#define s_3_20 202
++'o', 'v', 0xC3, 0xAD, 'k',
++#define s_3_21 207
++'d', 'l',
++#define s_3_22 209
++'i', 't', 'e', 'l',
++#define s_3_23 213
++'u', 'l',
++#define s_3_24 (s_3_25 + 2)
++#define s_3_25 215
++0xC4, 0x8D, 'a', 'n',
++#define s_3_26 s_3_7
++#define s_3_27 s_3_3
++#define s_3_28 219
++0xC5, 0xA1, 't', 'i', 'n',
++#define s_3_29 224
++'o', 'v', 'i', 'n',
++#define s_3_30 228
++'t', 'e', 'l', 'n',
++#define s_3_31 232
++0xC3, 0xA1, 'r', 'n',
++#define s_3_32 236
++0xC3, 0xAD, 'r', 'n',
++#define s_3_33 (s_3_34 + 1)
++#define s_3_34 240
++'l', 'o', 'u', 'n',
++#define s_3_35 s_3_19
++#define s_3_36 (s_3_37 + 1)
++#define s_3_37 244
++'k', 'y', 'n',
++#define s_3_38 247
++0xC4, 0x8D, 'n',
++#define s_3_39 250
++0xC4, 0x9B, 'n',
++#define s_3_40 (s_3_41 + 1)
++#define s_3_41 253
++'i', 0xC3, 0xA1, 'n',
++#define s_3_42 257
++0xC3, 0xAD, 'n',
++#define s_3_43 260
++'a', 's',
++#define s_3_44 s_3_1
++#define s_3_45 262
++'o', 't',
++#define s_3_46 264
++'i', 's', 't',
++#define s_3_47 (s_3_48 + 1)
++#define s_3_48 267
++'n', 'o', 's', 't',
++#define s_3_49 271
++'o', 'u', 't',
++#define s_3_50 274
++'o', 'v', 'i', 0xC5, 0xA1, 't',
++#define s_3_51 280
++'i', 'v',
++#define s_3_52 s_3_5
++#define s_3_53 (s_3_54 + 1)
++#define s_3_54 282
++'c', 't', 'v',
++#define s_3_55 (s_3_56 + 2)
++#define s_3_56 285
++'o', 'v', 's', 't', 'v',
++#define s_3_57 290
++'o', 'v', 't', 'v',
++#define s_3_58 294
++'o', 0xC5, 0x88,
++#define s_3_59 297
++'a', 0xC4, 0x8D,
++#define s_3_60 300
++0xC3, 0xA1, 0xC4, 0x8D,
++#define s_3_61 (s_3_62 + 1)
++#define s_3_62 304
++'k', 0xC3, 0xA1, 0xC5, 0x99,
++#define s_3_63 309
++'i', 'o', 'n', 0xC3, 0xA1, 0xC5, 0x99,
++#define s_3_64 (s_3_65 + 1)
++#define s_3_65 316
++'n', 0xC3, 0xA9, 0xC5, 0x99,
++#define s_3_66 321
++0xC3, 0xAD, 0xC5, 0x99,
++#define s_3_67 325
++'o', 'u', 0xC5, 0xA1,
++#define s_4_0 329
++'c',
++#define s_4_1 330
++'k',
++#define s_4_2 331
++'l',
++#define s_4_3 332
++'n',
++#define s_4_4 333
++'t',
++#define s_4_5 334
++0xC4, 0x8D,
++#define s_5_0 336
++'i', 's', 'k',
++#define s_5_1 339
++0xC3, 0xA1, 'k',
++#define s_5_2 342
++'i', 'z', 'n',
++#define s_5_3 345
++'a', 'j', 'z', 'n',
++#define s_6_0 (s_6_1 + 1)
++#define s_6_1 349
++'a', 'k',
++#define s_6_2 (s_6_3 + 2)
++#define s_6_3 351
++'a', 'n', 'e', 'k',
++#define s_6_4 355
++'e', 'n', 'e', 'k',
++#define s_6_5 359
++'i', 'n', 'e', 'k',
++#define s_6_6 363
++'o', 'n', 'e', 'k',
++#define s_6_7 367
++'u', 'n', 'e', 'k',
++#define s_6_8 371
++0xC3, 0xA1, 'n', 'e', 'k',
++#define s_6_9 376
++'a', 0xC4, 0x8D, 'e', 'k',
++#define s_6_10 381
++'e', 0xC4, 0x8D, 'e', 'k',
++#define s_6_11 386
++'i', 0xC4, 0x8D, 'e', 'k',
++#define s_6_12 391
++'o', 0xC4, 0x8D, 'e', 'k',
++#define s_6_13 396
++'u', 0xC4, 0x8D, 'e', 'k',
++#define s_6_14 401
++0xC3, 0xA1, 0xC4, 0x8D, 'e', 'k',
++#define s_6_15 407
++0xC3, 0xA9, 0xC4, 0x8D, 'e', 'k',
++#define s_6_16 413
++0xC3, 0xAD, 0xC4, 0x8D, 'e', 'k',
++#define s_6_17 419
++'o', 'u', 0xC5, 0xA1, 'e', 'k',
++#define s_6_18 425
++'i', 'k',
++#define s_6_19 427
++'a', 'n', 'k',
++#define s_6_20 430
++'e', 'n', 'k',
++#define s_6_21 433
++'i', 'n', 'k',
++#define s_6_22 436
++'o', 'n', 'k',
++#define s_6_23 439
++'u', 'n', 'k',
++#define s_6_24 442
++0xC3, 0xA1, 'n', 'k',
++#define s_6_25 446
++0xC3, 0xA9, 'n', 'k',
++#define s_6_26 450
++0xC3, 0xAD, 'n', 'k',
++#define s_6_27 454
++'o', 'k',
++#define s_6_28 456
++0xC3, 0xA1, 't', 'k',
++#define s_6_29 460
++'u', 'k',
++#define s_6_30 462
++'a', 0xC4, 0x8D, 'k',
++#define s_6_31 466
++'e', 0xC4, 0x8D, 'k',
++#define s_6_32 470
++'i', 0xC4, 0x8D, 'k',
++#define s_6_33 474
++'o', 0xC4, 0x8D, 'k',
++#define s_6_34 478
++'u', 0xC4, 0x8D, 'k',
++#define s_6_35 482
++0xC3, 0xA1, 0xC4, 0x8D, 'k',
++#define s_6_36 487
++0xC3, 0xA9, 0xC4, 0x8D, 'k',
++#define s_6_37 492
++0xC3, 0xAD, 0xC4, 0x8D, 'k',
++#define s_6_38 497
++0xC3, 0xA1, 'k',
++#define s_6_39 500
++'u', 0xC5, 0xA1, 'k',
++#define s_6_40 504
++0xC3, 0xA9, 'k',
++#define s_6_41 507
++0xC3, 0xAD, 'k',
++#define s_7_0 510
++'e', 'j', 0xC5, 0xA1,
++#define s_7_1 514
++0xC4, 0x9B, 'j', 0xC5, 0xA1,
++};
++
++
++static const struct among a_0[14] =
++{
++/*  0 */ { 2, s_0_0, -1, 1},
++/*  1 */ { 2, s_0_1, -1, 2},
++/*  2 */ { 3, s_0_2, -1, 2},
++/*  3 */ { 2, s_0_3, -1, 1},
++/*  4 */ { 4, s_0_4, -1, 3},
++/*  5 */ { 4, s_0_5, -1, 4},
++/*  6 */ { 2, s_0_6, -1, 2},
++/*  7 */ { 3, s_0_7, -1, 1},
++/*  8 */ { 3, s_0_8, -1, 2},
++/*  9 */ { 2, s_0_9, -1, 1},
++/* 10 */ { 5, s_0_10, -1, 3},
++/* 11 */ { 5, s_0_11, -1, 4},
++/* 12 */ { 5, s_0_12, -1, 3},
++/* 13 */ { 5, s_0_13, -1, 4}
++};
++
++
++static const struct among a_1[3] =
++{
++/*  0 */ { 2, s_1_0, -1, 2},
++/*  1 */ { 2, s_1_1, -1, 1},
++/*  2 */ { 3, s_1_2, -1, 1}
++};
++
++
++static const struct among a_2[48] =
++{
++/*  0 */ { 1, s_2_0, -1, 1},
++/*  1 */ { 3, s_2_1, 0, 1},
++/*  2 */ { 3, s_2_2, 0, 1},
++/*  3 */ { 1, s_2_3, -1, 2},
++/*  4 */ { 4, s_2_4, 3, 2},
++/*  5 */ { 3, s_2_5, -1, 2},
++/*  6 */ { 5, s_2_6, 5, 1},
++/*  7 */ { 3, s_2_7, -1, 2},
++/*  8 */ { 4, s_2_8, -1, 1},
++/*  9 */ { 4, s_2_9, -1, 2},
++/* 10 */ { 4, s_2_10, -1, 1},
++/* 11 */ { 1, s_2_11, -1, 2},
++/* 12 */ { 2, s_2_12, 11, 1},
++/* 13 */ { 3, s_2_13, 12, 1},
++/* 14 */ { 3, s_2_14, 12, 2},
++/* 15 */ { 4, s_2_15, 12, 2},
++/* 16 */ { 4, s_2_16, 12, 2},
++/* 17 */ { 4, s_2_17, 12, 1},
++/* 18 */ { 4, s_2_18, 11, 2},
++/* 19 */ { 3, s_2_19, 11, 1},
++/* 20 */ { 2, s_2_20, -1, 3},
++/* 21 */ { 5, s_2_21, 20, 1},
++/* 22 */ { 3, s_2_22, -1, 1},
++/* 23 */ { 3, s_2_23, -1, 2},
++/* 24 */ { 3, s_2_24, -1, 2},
++/* 25 */ { 5, s_2_25, -1, 1},
++/* 26 */ { 3, s_2_26, -1, 1},
++/* 27 */ { 1, s_2_27, -1, 1},
++/* 28 */ { 3, s_2_28, 27, 2},
++/* 29 */ { 4, s_2_29, 27, 2},
++/* 30 */ { 4, s_2_30, 27, 2},
++/* 31 */ { 2, s_2_31, -1, 2},
++/* 32 */ { 2, s_2_32, -1, 1},
++/* 33 */ { 2, s_2_33, -1, 1},
++/* 34 */ { 2, s_2_34, -1, 1},
++/* 35 */ { 1, s_2_35, -1, 1},
++/* 36 */ { 3, s_2_36, 35, 2},
++/* 37 */ { 4, s_2_37, 35, 2},
++/* 38 */ { 2, s_2_38, 35, 1},
++/* 39 */ { 1, s_2_39, -1, 1},
++/* 40 */ { 3, s_2_40, 39, 1},
++/* 41 */ { 2, s_2_41, -1, 2},
++/* 42 */ { 2, s_2_42, -1, 1},
++/* 43 */ { 2, s_2_43, -1, 1},
++/* 44 */ { 4, s_2_44, 43, 1},
++/* 45 */ { 2, s_2_45, -1, 2},
++/* 46 */ { 2, s_2_46, -1, 1},
++/* 47 */ { 2, s_2_47, -1, 1}
++};
++
++
++static const struct among a_3[68] =
++{
++/*  0 */ { 2, s_3_0, -1, 1},
++/*  1 */ { 3, s_3_1, -1, 2},
++/*  2 */ { 2, s_3_2, -1, 3},
++/*  3 */ { 4, s_3_3, 2, 2},
++/*  4 */ { 6, s_3_4, 3, 1},
++/*  5 */ { 4, s_3_5, 2, 1},
++/*  6 */ { 2, s_3_6, -1, 2},
++/*  7 */ { 4, s_3_7, 6, 3},
++/*  8 */ { 3, s_3_8, -1, 1},
++/*  9 */ { 5, s_3_9, -1, 1},
++/* 10 */ { 2, s_3_10, -1, 1},
++/* 11 */ { 3, s_3_11, -1, 2},
++/* 12 */ { 5, s_3_12, 11, 1},
++/* 13 */ { 2, s_3_13, -1, 1},
++/* 14 */ { 2, s_3_14, -1, 1},
++/* 15 */ { 3, s_3_15, -1, 1},
++/* 16 */ { 4, s_3_16, -1, 2},
++/* 17 */ { 4, s_3_17, -1, 1},
++/* 18 */ { 4, s_3_18, -1, 1},
++/* 19 */ { 6, s_3_19, 18, 1},
++/* 20 */ { 5, s_3_20, -1, 1},
++/* 21 */ { 2, s_3_21, -1, 1},
++/* 22 */ { 4, s_3_22, -1, 2},
++/* 23 */ { 2, s_3_23, -1, 1},
++/* 24 */ { 2, s_3_24, -1, 1},
++/* 25 */ { 4, s_3_25, 24, 1},
++/* 26 */ { 2, s_3_26, -1, 3},
++/* 27 */ { 2, s_3_27, -1, 2},
++/* 28 */ { 5, s_3_28, 27, 1},
++/* 29 */ { 4, s_3_29, 27, 1},
++/* 30 */ { 4, s_3_30, -1, 1},
++/* 31 */ { 4, s_3_31, -1, 1},
++/* 32 */ { 4, s_3_32, -1, 6},
++/* 33 */ { 3, s_3_33, -1, 1},
++/* 34 */ { 4, s_3_34, 33, 1},
++/* 35 */ { 3, s_3_35, -1, 1},
++/* 36 */ { 2, s_3_36, -1, 1},
++/* 37 */ { 3, s_3_37, 36, 1},
++/* 38 */ { 3, s_3_38, -1, 1},
++/* 39 */ { 3, s_3_39, -1, 5},
++/* 40 */ { 3, s_3_40, -1, 1},
++/* 41 */ { 4, s_3_41, 40, 2},
++/* 42 */ { 3, s_3_42, -1, 6},
++/* 43 */ { 2, s_3_43, -1, 1},
++/* 44 */ { 2, s_3_44, -1, 2},
++/* 45 */ { 2, s_3_45, -1, 1},
++/* 46 */ { 3, s_3_46, -1, 2},
++/* 47 */ { 3, s_3_47, -1, 1},
++/* 48 */ { 4, s_3_48, 47, 1},
++/* 49 */ { 3, s_3_49, -1, 1},
++/* 50 */ { 6, s_3_50, -1, 1},
++/* 51 */ { 2, s_3_51, -1, 2},
++/* 52 */ { 2, s_3_52, -1, 1},
++/* 53 */ { 2, s_3_53, -1, 1},
++/* 54 */ { 3, s_3_54, 53, 1},
++/* 55 */ { 3, s_3_55, 53, 1},
++/* 56 */ { 5, s_3_56, 55, 1},
++/* 57 */ { 4, s_3_57, 53, 1},
++/* 58 */ { 3, s_3_58, -1, 1},
++/* 59 */ { 3, s_3_59, -1, 1},
++/* 60 */ { 4, s_3_60, -1, 1},
++/* 61 */ { 4, s_3_61, -1, 1},
++/* 62 */ { 5, s_3_62, 61, 1},
++/* 63 */ { 7, s_3_63, 61, 2},
++/* 64 */ { 4, s_3_64, -1, 4},
++/* 65 */ { 5, s_3_65, 64, 1},
++/* 66 */ { 4, s_3_66, -1, 6},
++/* 67 */ { 4, s_3_67, -1, 1}
++};
++
++
++static const struct among a_4[6] =
++{
++/*  0 */ { 1, s_4_0, -1, 1},
++/*  1 */ { 1, s_4_1, -1, 1},
++/*  2 */ { 1, s_4_2, -1, 1},
++/*  3 */ { 1, s_4_3, -1, 1},
++/*  4 */ { 1, s_4_4, -1, 1},
++/*  5 */ { 2, s_4_5, -1, 1}
++};
++
++
++static const struct among a_5[4] =
++{
++/*  0 */ { 3, s_5_0, -1, 2},
++/*  1 */ { 3, s_5_1, -1, 1},
++/*  2 */ { 3, s_5_2, -1, 2},
++/*  3 */ { 4, s_5_3, -1, 1}
++};
++
++
++static const struct among a_6[42] =
++{
++/*  0 */ { 1, s_6_0, -1, 1},
++/*  1 */ { 2, s_6_1, 0, 7},
++/*  2 */ { 2, s_6_2, 0, 2},
++/*  3 */ { 4, s_6_3, 2, 1},
++/*  4 */ { 4, s_6_4, 2, 2},
++/*  5 */ { 4, s_6_5, 2, 4},
++/*  6 */ { 4, s_6_6, 2, 1},
++/*  7 */ { 4, s_6_7, 2, 1},
++/*  8 */ { 5, s_6_8, 2, 1},
++/*  9 */ { 5, s_6_9, 2, 1},
++/* 10 */ { 5, s_6_10, 2, 2},
++/* 11 */ { 5, s_6_11, 2, 4},
++/* 12 */ { 5, s_6_12, 2, 1},
++/* 13 */ { 5, s_6_13, 2, 1},
++/* 14 */ { 6, s_6_14, 2, 1},
++/* 15 */ { 6, s_6_15, 2, 3},
++/* 16 */ { 6, s_6_16, 2, 5},
++/* 17 */ { 6, s_6_17, 2, 1},
++/* 18 */ { 2, s_6_18, 0, 4},
++/* 19 */ { 3, s_6_19, 0, 1},
++/* 20 */ { 3, s_6_20, 0, 1},
++/* 21 */ { 3, s_6_21, 0, 1},
++/* 22 */ { 3, s_6_22, 0, 1},
++/* 23 */ { 3, s_6_23, 0, 1},
++/* 24 */ { 4, s_6_24, 0, 1},
++/* 25 */ { 4, s_6_25, 0, 1},
++/* 26 */ { 4, s_6_26, 0, 1},
++/* 27 */ { 2, s_6_27, 0, 8},
++/* 28 */ { 4, s_6_28, 0, 1},
++/* 29 */ { 2, s_6_29, 0, 9},
++/* 30 */ { 4, s_6_30, 0, 1},
++/* 31 */ { 4, s_6_31, 0, 1},
++/* 32 */ { 4, s_6_32, 0, 1},
++/* 33 */ { 4, s_6_33, 0, 1},
++/* 34 */ { 4, s_6_34, 0, 1},
++/* 35 */ { 5, s_6_35, 0, 1},
++/* 36 */ { 5, s_6_36, 0, 1},
++/* 37 */ { 5, s_6_37, 0, 1},
++/* 38 */ { 3, s_6_38, 0, 6},
++/* 39 */ { 4, s_6_39, 0, 1},
++/* 40 */ { 3, s_6_40, 0, 3},
++/* 41 */ { 3, s_6_41, 0, 5}
++};
++
++
++static const struct among a_7[2] =
++{
++/*  0 */ { 4, s_7_0, -1, 2},
++/*  1 */ { 5, s_7_1, -1, 1}
++};
++
++static const unsigned char g_v[] = { 17, 65, 16, 1, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 17, 4, 18, 0, 0, 0, 4, 0, 0, 0, 0, 0, 0, 0, 0, 0, 64 };
++
++static const symbol s_0[] = { 'k' };
++static const symbol s_1[] = { 'h' };
++static const symbol s_2[] = { 'c', 'k' };
++static const symbol s_3[] = { 's', 'k' };
++static const symbol s_4[] = { 'e' };
++static const symbol s_5[] = { 'i' };
++static const symbol s_6[] = { 'e' };
++static const symbol s_7[] = { 0xC3, 0xA9 };
++static const symbol s_8[] = { 0xC4, 0x9B };
++static const symbol s_9[] = { 0xC3, 0xAD };
++static const symbol s_10[] = { 'i' };
++static const symbol s_11[] = { 'e' };
++static const symbol s_12[] = { 0xC3, 0xA9 };
++static const symbol s_13[] = { 'i' };
++static const symbol s_14[] = { 0xC3, 0xAD };
++static const symbol s_15[] = { 0xC3, 0xA1 };
++static const symbol s_16[] = { 'a' };
++static const symbol s_17[] = { 'o' };
++static const symbol s_18[] = { 'u' };
++static const symbol s_19[] = { 0xC4, 0x9B };
++static const symbol s_20[] = { 'e' };
++
++int Xapian::InternalStemCzech::r_mark_regions() {
++    I_pV = l;
++    I_p1 = l;
++    {   int c1 = c;
++        {   
++            int ret = in_grouping_U(g_v, 97, 367, 1);
++            if (ret < 0) goto lab0;
++            c += ret;
++        }
++        I_pV = c;
++        {   
++            int ret = in_grouping_U(g_v, 97, 367, 1);
++            if (ret < 0) goto lab0;
++            c += ret;
++        }
++        {   
++            int ret = out_grouping_U(g_v, 97, 367, 1);
++            if (ret < 0) goto lab0;
++            c += ret;
++        }
++        I_p1 = c;
++    lab0:
++        c = c1;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_RV() {
++    if (!(I_pV <= c)) return 0;
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_R1() {
++    if (!(I_p1 <= c)) return 0;
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_palatalise() {
++    int among_var;
++    ket = c;
++    among_var = find_among_b(s_pool, a_0, 14, 0, 0);
++    if (!(among_var)) return 0;
++    bra = c;
++    {   int ret = r_RV();
++        if (ret <= 0) return ret;
++    }
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_from_s(1, s_0);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_from_s(1, s_1);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 3:
++            {   int ret = slice_from_s(2, s_2);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 4:
++            {   int ret = slice_from_s(2, s_3);
++                if (ret < 0) return ret;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_possessive() {
++    int among_var;
++    ket = c;
++    if (c - 1 <= lb || (p[c - 1] != 110 && p[c - 1] != 118)) return 0;
++    among_var = find_among_b(s_pool, a_1, 3, 0, 0);
++    if (!(among_var)) return 0;
++    bra = c;
++    {   int ret = r_RV();
++        if (ret <= 0) return ret;
++    }
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_del();
++                if (ret < 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_del();
++                if (ret < 0) return ret;
++            }
++            {   int m1 = l - c; (void)m1;
++                {   int ret = r_palatalise();
++                    if (ret == 0) { c = l - m1; goto lab0; }
++                    if (ret < 0) return ret;
++                }
++            lab0:
++                ;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_case() {
++    int among_var;
++    ket = c;
++    among_var = find_among_b(s_pool, a_2, 48, 0, 0);
++    if (!(among_var)) return 0;
++    bra = c;
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_del();
++                if (ret < 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_del();
++                if (ret < 0) return ret;
++            }
++            {   int m1 = l - c; (void)m1;
++                {   int ret = r_palatalise();
++                    if (ret == 0) { c = l - m1; goto lab0; }
++                    if (ret < 0) return ret;
++                }
++            lab0:
++                ;
++            }
++            break;
++        case 3:
++            {   int ret = slice_from_s(1, s_4);
++                if (ret < 0) return ret;
++            }
++            {   int m2 = l - c; (void)m2;
++                {   int ret = r_palatalise();
++                    if (ret == 0) { c = l - m2; goto lab1; }
++                    if (ret < 0) return ret;
++                }
++            lab1:
++                ;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_derivational() {
++    int among_var;
++    ket = c;
++    among_var = find_among_b(s_pool, a_3, 68, 0, 0);
++    if (!(among_var)) return 0;
++    bra = c;
++    {   int ret = r_R1();
++        if (ret <= 0) return ret;
++    }
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_del();
++                if (ret < 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_from_s(1, s_5);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 3:
++            {   int ret = slice_from_s(1, s_6);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 4:
++            {   int ret = slice_from_s(2, s_7);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 5:
++            {   int ret = slice_from_s(2, s_8);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 6:
++            {   int ret = slice_from_s(2, s_9);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_deriv_single() {
++    ket = c;
++    if (!(find_among_b(s_pool, a_4, 6, 0, 0))) return 0;
++    bra = c;
++    {   int ret = slice_del();
++        if (ret < 0) return ret;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_augmentative() {
++    int among_var;
++    ket = c;
++    if (c - 2 <= lb || (p[c - 1] != 107 && p[c - 1] != 110)) return 0;
++    among_var = find_among_b(s_pool, a_5, 4, 0, 0);
++    if (!(among_var)) return 0;
++    bra = c;
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_del();
++                if (ret < 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_from_s(1, s_10);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_diminutive() {
++    int among_var;
++    ket = c;
++    if (c <= lb || p[c - 1] != 107) return 0;
++    among_var = find_among_b(s_pool, a_6, 42, 0, 0);
++    if (!(among_var)) return 0;
++    bra = c;
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_del();
++                if (ret < 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_from_s(1, s_11);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 3:
++            {   int ret = slice_from_s(2, s_12);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 4:
++            {   int ret = slice_from_s(1, s_13);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 5:
++            {   int ret = slice_from_s(2, s_14);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 6:
++            {   int ret = slice_from_s(2, s_15);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 7:
++            {   int ret = slice_from_s(1, s_16);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 8:
++            {   int ret = slice_from_s(1, s_17);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 9:
++            {   int ret = slice_from_s(1, s_18);
++                if (ret < 0) return ret;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_comparative() {
++    int among_var;
++    ket = c;
++    if (c - 3 <= lb || p[c - 1] != 161) return 0;
++    among_var = find_among_b(s_pool, a_7, 2, 0, 0);
++    if (!(among_var)) return 0;
++    bra = c;
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_from_s(2, s_19);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_from_s(1, s_20);
++                if (ret < 0) return ret;
++            }
++            {   int ret = r_palatalise();
++                if (ret <= 0) return ret;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemCzech::r_do_aggressive() {
++    {   int m1 = l - c; (void)m1;
++        {   int ret = r_do_comparative();
++            if (ret < 0) return ret;
++        }
++        c = l - m1;
++    }
++    {   int m2 = l - c; (void)m2;
++        {   int ret = r_do_diminutive();
++            if (ret < 0) return ret;
++        }
++        c = l - m2;
++    }
++    {   int m3 = l - c; (void)m3;
++        {   int ret = r_do_augmentative();
++            if (ret < 0) return ret;
++        }
++        c = l - m3;
++    }
++    {   int m4 = l - c; (void)m4;
++        {   int ret = r_do_derivational();
++            if (ret == 0) goto lab1;
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = l - m4;
++        {   int ret = r_do_deriv_single();
++            if (ret <= 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemCzech::stem() {
++    
++    {   int ret = r_mark_regions();
++        if (ret < 0) return ret;
++    }
++    lb = c; c = l;
++
++    {   int ret = r_do_case();
++        if (ret <= 0) return ret;
++    }
++    {   int ret = r_do_possessive();
++        if (ret <= 0) return ret;
++    }
++    {   int ret = r_do_aggressive();
++        if (ret <= 0) return ret;
++    }
++    c = lb;
++    return 1;
++}
++
++Xapian::InternalStemCzech::InternalStemCzech()
++    : I_p1(0), I_pV(0)
++{
++}
++
++Xapian::InternalStemCzech::~InternalStemCzech()
++{
++}
++
++std::string
++Xapian::InternalStemCzech::get_description() const
++{
++    return "czech";
++}
+--- a/languages/czech.h
++++ b/languages/czech.h
+@@ -0,0 +1,32 @@
++/* Generated by Snowball 2.0.0 - https://snowballstem.org/ */
++
++
++#include "steminternal.h"
++
++namespace Xapian {
++
++class InternalStemCzech : public SnowballStemImplementation {
++    int I_p1;
++    int I_pV;
++    int r_do_aggressive();
++    int r_do_deriv_single();
++    int r_do_derivational();
++    int r_do_augmentative();
++    int r_do_diminutive();
++    int r_do_comparative();
++    int r_do_case();
++    int r_do_possessive();
++    int r_mark_regions();
++    int r_palatalise();
++    int r_R1();
++    int r_RV();
++
++  public:
++
++    InternalStemCzech();
++    ~InternalStemCzech();
++    int stem();
++    std::string get_description() const;
++};
++
++}
+--- a/languages/czech.sbl
++++ b/languages/czech.sbl
+@@ -0,0 +1,250 @@
++// Alias: cz
++
++routines (
++  RV R1
++  palatalise
++  mark_regions
++  do_possessive
++  do_case
++  do_comparative
++  do_diminutive
++  do_augmentative
++  do_derivational
++  do_deriv_single
++  do_aggressive
++)
++
++externals ( stem )
++
++integers ( pV p1 )
++
++groupings ( v )
++
++stringescapes {}
++
++stringdef a' '{U+00E1}'
++stringdef c^ '{U+010D}'
++stringdef d^ '{U+010F}'
++stringdef e' '{U+00E9}'
++stringdef e^ '{U+011B}'
++stringdef i' '{U+00ED}'
++stringdef n^ '{U+0148}'
++stringdef o' '{U+00F3}'
++stringdef r^ '{U+0159}'
++stringdef s^ '{U+0161}'
++stringdef t^ '{U+0165}'
++stringdef u' '{U+00FA}'
++stringdef u* '{U+016F}'
++stringdef y' '{U+00FD}'
++stringdef z^ '{U+017E}'
++
++define v 'aeiouy{a'}{e^}{e'}{i'}{o'}{u'}{u*}{y'}'
++
++define mark_regions as (
++
++    $pV = limit
++    $p1 = limit
++
++    do (
++        gopast non-v setmark pV
++        gopast non-v gopast v setmark p1
++    )
++)
++
++backwardmode (
++
++  define RV as $pV <= cursor
++  define R1 as $p1 <= cursor
++
++  define palatalise as (
++    [substring] RV among (
++      'ci' 'ce' '{c^}i' '{c^}'
++      (<- 'k')
++      'zi' 'ze' '{z^}i' '{z^}e'
++      (<- 'h')
++      '{c^}t{e^}' '{c^}ti' '{c^}t{e'}'
++      (<- 'ck')
++      '{s^}t{e^}' '{s^}ti' '{s^}t{e'}'
++      (<- 'sk')
++    )
++  )
++
++  define do_possessive as (
++    [substring] RV among (
++      'ov' '{u*}v'
++      (delete)
++      'in'
++      (
++        delete
++        try palatalise
++      )
++    )
++  )
++
++  define do_case as (
++    [substring] among (
++      'atech'
++      '{e^}tem' 'at{u*}m'
++      '{a'}ch' '{y'}ch' 'ov{e'}' '{y'}mi'
++      'ata' 'aty' 'ama' 'ami' 'ovi'
++      'at' '{a'}m' 'os' 'us' '{y'}m' 'mi' 'ou'
++      'u' 'y' '{u*}' 'a' 'o' '{a'}' '{e'}' '{y'}'
++      (delete)
++      'ech' 'ich' '{i'}ch'
++      '{e'}ho' '{e^}mi' '{e'}mu' '{e^}te' '{e^}ti' '{i'}ho' '{i'}mi'
++      'emi' 'iho' 'imu'
++      '{e'}m' '{i'}m' 'es'
++      'e' 'i' '{i'}' '{e^}'
++      (
++        delete
++        try palatalise
++      )
++      'em'
++      (
++        <- 'e'
++        try palatalise
++      )
++    )
++  )
++
++  define do_derivational as (
++    [substring] R1 among (
++      'obinec'
++      'ovisk' 'ovstv' 'ovi{s^}t' 'ovn{i'}k'
++      '{a'}sek' 'loun' 'nost' 'teln' 'ovec' 'ov{i'}k' 'ovtv' 'ovin' '{s^}tin'
++      '{a'}rn' 'och' 'ost' 'ovn' 'oun' 'out' 'ou{s^}' 'u{s^}k'
++      'kyn' '{c^}an' 'k{a'}{r^}' 'n{e'}{r^}' 'n{i'}k' 'ctv' 'stv'
++      '{a'}{c^}' 'a{c^}' '{a'}n' 'an' '{a'}{r^}' 'as'
++      'ob' 'ot' 'ov' 'o{n^}' 'ul' 'yn'
++      '{c^}k' '{c^}n' 'dl' 'nk' 'tv' 'tk' 'vk'
++      (delete)
++      'ion{a'}{r^}'
++      'inec' 'itel'
++      'i{a'}n' 'ist' 'isk' 'i{s^}k' 'itb'
++      'ic' 'in' 'it' 'iv'
++      (
++        <- 'i'
++        palatalise
++      )
++      'enic' 'ec' 'en'
++      (
++        <- 'e'
++        palatalise
++      )
++      '{e'}{r^}'
++      (
++        <- '{e'}'
++        palatalise
++      )
++      '{e^}n'
++      (
++        <- '{e^}'
++        palatalise
++      )
++      '{i'}rn'
++      '{i'}{r^}' '{i'}n'
++      (
++        <- '{i'}'
++        palatalise
++      )
++    )
++  )
++  define do_deriv_single as (
++    [substring] among (
++      'c' '{c^}' 'k' 'l' 'n' 't'
++      (delete)
++    )
++  )
++
++
++  define do_augmentative as (
++    [substring] among (
++      'ajzn' '{a'}k'
++      (delete)
++      'izn' 'isk'
++      (
++        <- 'i'
++        palatalise
++      )
++    )
++  )
++
++  define do_diminutive as (
++    [substring] among (
++      'ou{s^}ek' '{a'}{c^}ek' 'a{c^}ek' 'o{c^}ek' 'u{c^}ek'
++      'anek' 'onek' 'unek' '{a'}nek'
++      'e{c^}k' '{e'}{c^}k' 'i{c^}k' '{i'}{c^}k' 'enk' '{e'}nk' 'ink' '{i'}nk'
++      '{a'}{c^}k' 'a{c^}k' 'o{c^}k' 'u{c^}k' 'ank' 'onk' 'unk'
++      '{a'}tk' '{a'}nk' 'u{s^}k'
++      'k'
++      (delete)
++      'e{c^}ek' 'enek' 'ek'
++      (
++        <- 'e'
++        palatalise
++      )
++      '{e'}{c^}ek' '{e'}k'
++      (
++        <- '{e'}'
++        palatalise
++      )
++      'i{c^}ek' 'inek' 'ik'
++      (
++        <- 'i'
++        palatalise
++      )
++      '{i'}{c^}ek' '{i'}k'
++      (
++        <- '{i'}'
++        palatalise
++      )
++      '{a'}k'
++       (<- '{a'}')
++      'ak'
++       (<- 'a')
++      'ok'
++       (<- 'o')
++      'uk'
++       (<- 'u')
++    )
++  )
++
++  define do_comparative as (
++    [substring] among (
++      '{e^}j{s^}'
++      (
++        <- '{e^}'
++        palatalise
++      )
++      'ej{s^}'
++      (
++        <- 'e'
++        palatalise
++      )
++    )
++  )
++
++  define do_aggressive as (
++    do do_comparative
++    do do_diminutive
++    do do_augmentative
++    do_derivational or do_deriv_single
++  )
++)
++
++define stem as (
++  do mark_regions
++  backwards (
++    do_case
++    do_possessive
++    // light and aggressive are the same to this point
++    // comment next line for light stemmer
++    do_aggressive
++  )
++)
++
++// Ljiljana Dolamic and Jacques Savoy. 2009.
++// Indexing and stemming approaches for the Czech language.
++// Inf. Process. Manage. 45, 6 (November 2009), 714-720.
++// http://members.unine.ch/jacques.savoy/clef/CzechStemmerLight.txt
++// http://members.unine.ch/jacques.savoy/clef/CzechStemmerAgressive.txt 
+\ No newline at end of file
+--- a/languages/polish.cc
++++ b/languages/polish.cc
+@@ -0,0 +1,1026 @@
++/* Generated by Snowball 2.0.0 - https://snowballstem.org/ */
++
++
++#include <config.h>
++#include <limits.h>
++#include "polish.h"
++
++static const symbol s_0[] = { 'z', 'a', 'c', 'j', 'a' };
++static const symbol s_1[] = { 'z', 'a', 'c', 'j', 'a' };
++static const symbol s_2[] = { 'z', 'a', 'c', 'j', 'i' };
++static const symbol s_3[] = { 'a', 'c', 'j', 'a' };
++static const symbol s_4[] = { 'a', 'c', 'j', 'i' };
++static const symbol s_5[] = { 'a', 'c', 'j', 0xC4, 0x85 };
++static const symbol s_6[] = { 't', 'a', 'c', 'h' };
++static const symbol s_7[] = { 'a', 'n', 'i', 'e' };
++static const symbol s_8[] = { 'e', 'n', 'i', 'e' };
++static const symbol s_9[] = { 'e', 'n', 'i', 'u' };
++static const symbol s_10[] = { 'a', 'n', 'i', 'u' };
++static const symbol s_11[] = { 't', 'y', 'k', 'a' };
++static const symbol s_12[] = { 'a', 'c', 'h' };
++static const symbol s_13[] = { 'a', 'm', 'i' };
++static const symbol s_14[] = { 'n', 'i', 'a' };
++static const symbol s_15[] = { 'n', 'i', 'u' };
++static const symbol s_16[] = { 'c', 'i', 'a' };
++static const symbol s_17[] = { 'c', 'i', 'u' };
++static const symbol s_18[] = { 'c', 'j', 'i' };
++static const symbol s_19[] = { 'c', 'j', 'a' };
++static const symbol s_20[] = { 'c', 'j', 0xC4, 0x85 };
++static const symbol s_21[] = { 'c', 'e' };
++static const symbol s_22[] = { 't', 'a' };
++static const symbol s_23[] = { 'e', 'c', 'z', 'e', 'k' };
++static const symbol s_24[] = { 'i', 'c', 'z', 'e', 'k' };
++static const symbol s_25[] = { 'i', 's', 'z', 'e', 'k' };
++static const symbol s_26[] = { 'a', 's', 'z', 'e', 'k' };
++static const symbol s_27[] = { 'u', 's', 'z', 'e', 'k' };
++static const symbol s_28[] = { 'e', 'n', 'e', 'k' };
++static const symbol s_29[] = { 'e', 'j', 'e', 'k' };
++static const symbol s_30[] = { 'e', 'r', 'e', 'k' };
++static const symbol s_31[] = { 'e', 'k' };
++static const symbol s_32[] = { 'a', 'k' };
++static const symbol s_33[] = { 'n', 'a', 'j' };
++static const symbol s_34[] = { 's', 'z', 'e' };
++static const symbol s_35[] = { 's', 'z', 'y' };
++static const symbol s_36[] = { 'n', 'a', 'j' };
++static const symbol s_37[] = { 's', 'z', 'y', 'c', 'h' };
++static const symbol s_38[] = { 'c', 'z', 'n', 'y' };
++static const symbol s_39[] = { 'o', 'w', 'y' };
++static const symbol s_40[] = { 'o', 'w', 'a' };
++static const symbol s_41[] = { 'o', 'w', 'e' };
++static const symbol s_42[] = { 'y', 'c', 'h' };
++static const symbol s_43[] = { 'e', 'g', 'o' };
++static const symbol s_44[] = { 'e', 'j' };
++static const symbol s_45[] = { 'b', 'y', 'm' };
++static const symbol s_46[] = { 'e', 's', 'z' };
++static const symbol s_47[] = { 'a', 's', 'z' };
++static const symbol s_48[] = { 'c', 'i', 'e' };
++static const symbol s_49[] = { 'e', 0xC5, 0x9B, 0xC4, 0x87 };
++static const symbol s_50[] = { 'a', 0xC5, 0x9B, 'c' };
++static const symbol s_51[] = { 0xC5, 0x82, 'e', 'm' };
++static const symbol s_52[] = { 'a', 'm', 'y' };
++static const symbol s_53[] = { 'e', 'm', 'y' };
++static const symbol s_54[] = { 'a', 0xC4, 0x87 };
++static const symbol s_55[] = { 'e', 0xC4, 0x87 };
++static const symbol s_56[] = { 'e', 'm' };
++static const symbol s_57[] = { 'a', 'm' };
++static const symbol s_58[] = { 'a', 0xC5, 0x82 };
++static const symbol s_59[] = { 'i', 0xC5, 0x82 };
++static const symbol s_60[] = { 'i', 0xC4, 0x87 };
++static const symbol s_61[] = { 0xC4, 0x85, 'c' };
++static const symbol s_62[] = { 'a', 'j' };
++static const symbol s_63[] = { 'n', 'i', 'e' };
++static const symbol s_64[] = { 'w', 'i', 'e' };
++static const symbol s_65[] = { 'r', 'z', 'e' };
++static const symbol s_66[] = { 0xC3, 0xB3, 'w' };
++static const symbol s_67[] = { 'o', 'm' };
++static const symbol s_68[] = { 'a', 'm', 'i' };
++static const symbol s_69[] = { 'i', 'a' };
++static const symbol s_70[] = { 'i', 'e' };
++static const symbol s_71[] = { 0xC4, 0x85 };
++static const symbol s_72[] = { 0xC4, 0x99 };
++static const symbol s_73[] = { 0xC5, 0x82 };
++
++int Xapian::InternalStemPolish::r_remove_nouns() {
++    {   int c1 = c;
++        if (!(len_utf8(p) > 7)) goto lab1;
++        {   int c_test2 = c;
++            I_pos = (len_utf8(p) - 5);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab1;
++                c = ret;
++            }
++            {   int c3 = c;
++                if (!(eq_s(5, s_0))) goto lab3;
++                goto lab2;
++            lab3:
++                c = c3;
++                if (!(eq_s(5, s_1))) goto lab4;
++                goto lab2;
++            lab4:
++                c = c3;
++                if (!(eq_s(5, s_2))) goto lab1;
++            }
++        lab2:
++            c = c_test2;
++        }
++        I_pos = (len_utf8(p) - 4);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c1;
++        if (!(len_utf8(p) > 6)) goto lab5;
++        {   int c_test4 = c;
++            I_pos = (len_utf8(p) - 4);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab5;
++                c = ret;
++            }
++            {   int c5 = c;
++                if (!(eq_s(4, s_3))) goto lab7;
++                goto lab6;
++            lab7:
++                c = c5;
++                if (!(eq_s(4, s_4))) goto lab8;
++                goto lab6;
++            lab8:
++                c = c5;
++                if (!(eq_s(5, s_5))) goto lab9;
++                goto lab6;
++            lab9:
++                c = c5;
++                if (!(eq_s(4, s_6))) goto lab10;
++                goto lab6;
++            lab10:
++                c = c5;
++                if (!(eq_s(4, s_7))) goto lab11;
++                goto lab6;
++            lab11:
++                c = c5;
++                if (!(eq_s(4, s_8))) goto lab12;
++                goto lab6;
++            lab12:
++                c = c5;
++                if (!(eq_s(4, s_9))) goto lab13;
++                goto lab6;
++            lab13:
++                c = c5;
++                if (!(eq_s(4, s_10))) goto lab5;
++            }
++        lab6:
++            c = c_test4;
++        }
++        I_pos = (len_utf8(p) - 4);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab5;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab5:
++        c = c1;
++        if (!(len_utf8(p) > 6)) goto lab14;
++        {   int c_test6 = c;
++            I_pos = (len_utf8(p) - 4);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab14;
++                c = ret;
++            }
++            if (!(eq_s(4, s_11))) goto lab14;
++            c = c_test6;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab14;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab14:
++        c = c1;
++        if (!(len_utf8(p) > 5)) goto lab15;
++        {   int c_test7 = c;
++            I_pos = (len_utf8(p) - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab15;
++                c = ret;
++            }
++            {   int c8 = c;
++                if (!(eq_s(3, s_12))) goto lab17;
++                goto lab16;
++            lab17:
++                c = c8;
++                if (!(eq_s(3, s_13))) goto lab18;
++                goto lab16;
++            lab18:
++                c = c8;
++                if (!(eq_s(3, s_14))) goto lab19;
++                goto lab16;
++            lab19:
++                c = c8;
++                if (!(eq_s(3, s_15))) goto lab20;
++                goto lab16;
++            lab20:
++                c = c8;
++                if (!(eq_s(3, s_16))) goto lab21;
++                goto lab16;
++            lab21:
++                c = c8;
++                if (!(eq_s(3, s_17))) goto lab15;
++            }
++        lab16:
++            c = c_test7;
++        }
++        I_pos = (len_utf8(p) - 3);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab15;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab15:
++        c = c1;
++        if (!(len_utf8(p) > 5)) goto lab22;
++        {   int c_test9 = c;
++            I_pos = (len_utf8(p) - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab22;
++                c = ret;
++            }
++            {   int c10 = c;
++                if (!(eq_s(3, s_18))) goto lab24;
++                goto lab23;
++            lab24:
++                c = c10;
++                if (!(eq_s(3, s_19))) goto lab25;
++                goto lab23;
++            lab25:
++                c = c10;
++                if (!(eq_s(4, s_20))) goto lab22;
++            }
++        lab23:
++            c = c_test9;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab22;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab22:
++        c = c1;
++        if (!(len_utf8(p) > 5)) return 0;
++        {   int c_test11 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) return 0;
++                c = ret;
++            }
++            {   int c12 = c;
++                if (!(eq_s(2, s_21))) goto lab27;
++                goto lab26;
++            lab27:
++                c = c12;
++                if (!(eq_s(2, s_22))) return 0;
++            }
++        lab26:
++            c = c_test11;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) return 0;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemPolish::r_remove_dimunitive() {
++    {   int c1 = c;
++        if (!(len_utf8(p) > 6)) goto lab1;
++        {   int c_test2 = c;
++            I_pos = (len_utf8(p) - 5);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab1;
++                c = ret;
++            }
++            {   int c3 = c;
++                if (!(eq_s(5, s_23))) goto lab3;
++                goto lab2;
++            lab3:
++                c = c3;
++                if (!(eq_s(5, s_24))) goto lab4;
++                goto lab2;
++            lab4:
++                c = c3;
++                if (!(eq_s(5, s_25))) goto lab5;
++                goto lab2;
++            lab5:
++                c = c3;
++                if (!(eq_s(5, s_26))) goto lab6;
++                goto lab2;
++            lab6:
++                c = c3;
++                if (!(eq_s(5, s_27))) goto lab1;
++            }
++        lab2:
++            c = c_test2;
++        }
++        I_pos = (len_utf8(p) - 5);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c1;
++        if (!(len_utf8(p) > 6)) goto lab7;
++        {   int c_test4 = c;
++            I_pos = (len_utf8(p) - 4);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab7;
++                c = ret;
++            }
++            {   int c5 = c;
++                if (!(eq_s(4, s_28))) goto lab9;
++                goto lab8;
++            lab9:
++                c = c5;
++                if (!(eq_s(4, s_29))) goto lab10;
++                goto lab8;
++            lab10:
++                c = c5;
++                if (!(eq_s(4, s_30))) goto lab7;
++            }
++        lab8:
++            c = c_test4;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab7;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab7:
++        c = c1;
++        if (!(len_utf8(p) > 4)) return 0;
++        {   int c_test6 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) return 0;
++                c = ret;
++            }
++            {   int c7 = c;
++                if (!(eq_s(2, s_31))) goto lab12;
++                goto lab11;
++            lab12:
++                c = c7;
++                if (!(eq_s(2, s_32))) return 0;
++            }
++        lab11:
++            c = c_test6;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) return 0;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemPolish::r_remove_adjective_ends() {
++    {   int c1 = c;
++        if (!(len_utf8(p) > 7)) goto lab1;
++        {   int c_test2 = c;
++            if (!(eq_s(3, s_33))) goto lab1;
++            I_pos = ((l - c) - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab1;
++                c = ret;
++            }
++            {   int c3 = c;
++                if (!(eq_s(3, s_34))) goto lab3;
++                goto lab2;
++            lab3:
++                c = c3;
++                if (!(eq_s(3, s_35))) goto lab1;
++            }
++        lab2:
++            c = c_test2;
++        }
++        bra = c;
++        {   int ret = skip_utf8(p, c, 0, l, + 3);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        I_pos = ((l - c) - 3);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c1;
++        if (!(len_utf8(p) > 7)) goto lab4;
++        {   int c_test4 = c;
++            if (!(eq_s(3, s_36))) goto lab4;
++            I_pos = ((l - c) - 5);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab4;
++                c = ret;
++            }
++            if (!(eq_s(5, s_37))) goto lab4;
++            c = c_test4;
++        }
++        bra = c;
++        {   int ret = skip_utf8(p, c, 0, l, + 3);
++            if (ret < 0) goto lab4;
++            c = ret;
++        }
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        I_pos = (len_utf8(p) - 5);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab4;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab4:
++        c = c1;
++        if (!(len_utf8(p) > 6)) goto lab5;
++        {   int c_test5 = c;
++            I_pos = (l - 4);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab5;
++                c = ret;
++            }
++            if (!(eq_s(4, s_38))) goto lab5;
++            c = c_test5;
++        }
++        I_pos = (len_utf8(p) - 4);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab5;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab5:
++        c = c1;
++        if (!(len_utf8(p) > 5)) goto lab6;
++        {   int c_test6 = c;
++            I_pos = (len_utf8(p) - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab6;
++                c = ret;
++            }
++            {   int c7 = c;
++                if (!(eq_s(3, s_39))) goto lab8;
++                goto lab7;
++            lab8:
++                c = c7;
++                if (!(eq_s(3, s_40))) goto lab9;
++                goto lab7;
++            lab9:
++                c = c7;
++                if (!(eq_s(3, s_41))) goto lab10;
++                goto lab7;
++            lab10:
++                c = c7;
++                if (!(eq_s(3, s_42))) goto lab11;
++                goto lab7;
++            lab11:
++                c = c7;
++                if (!(eq_s(3, s_43))) goto lab6;
++            }
++        lab7:
++            c = c_test6;
++        }
++        I_pos = (len_utf8(p) - 3);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab6;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab6:
++        c = c1;
++        if (!(len_utf8(p) > 5)) return 0;
++        {   int c_test8 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) return 0;
++                c = ret;
++            }
++            if (!(eq_s(2, s_44))) return 0;
++            c = c_test8;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) return 0;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemPolish::r_remove_verbs_ends() {
++    {   int c1 = c;
++        if (!(len_utf8(p) > 5)) goto lab1;
++        {   int c_test2 = c;
++            I_pos = (l - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab1;
++                c = ret;
++            }
++            if (!(eq_s(3, s_45))) goto lab1;
++            c = c_test2;
++        }
++        I_pos = (len_utf8(p) - 3);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c1;
++        if (!(len_utf8(p) > 5)) goto lab2;
++        {   int c_test3 = c;
++            I_pos = (len_utf8(p) - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab2;
++                c = ret;
++            }
++            {   int c4 = c;
++                if (!(eq_s(3, s_46))) goto lab4;
++                goto lab3;
++            lab4:
++                c = c4;
++                if (!(eq_s(3, s_47))) goto lab5;
++                goto lab3;
++            lab5:
++                c = c4;
++                if (!(eq_s(3, s_48))) goto lab6;
++                goto lab3;
++            lab6:
++                c = c4;
++                if (!(eq_s(5, s_49))) goto lab7;
++                goto lab3;
++            lab7:
++                c = c4;
++                if (!(eq_s(4, s_50))) goto lab8;
++                goto lab3;
++            lab8:
++                c = c4;
++                if (!(eq_s(4, s_51))) goto lab9;
++                goto lab3;
++            lab9:
++                c = c4;
++                if (!(eq_s(3, s_52))) goto lab10;
++                goto lab3;
++            lab10:
++                c = c4;
++                if (!(eq_s(3, s_53))) goto lab2;
++            }
++        lab3:
++            c = c_test3;
++        }
++        I_pos = (len_utf8(p) - 3);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab2;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab2:
++        c = c1;
++        if (!(len_utf8(p) > 3)) goto lab11;
++        {   int c_test5 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab11;
++                c = ret;
++            }
++            {   int c6 = c;
++                if (!(eq_s(3, s_54))) goto lab13;
++                goto lab12;
++            lab13:
++                c = c6;
++                if (!(eq_s(3, s_55))) goto lab14;
++                goto lab12;
++            lab14:
++                c = c6;
++                if (!(eq_s(2, s_56))) goto lab15;
++                goto lab12;
++            lab15:
++                c = c6;
++                if (!(eq_s(2, s_57))) goto lab16;
++                goto lab12;
++            lab16:
++                c = c6;
++                if (!(eq_s(3, s_58))) goto lab17;
++                goto lab12;
++            lab17:
++                c = c6;
++                if (!(eq_s(3, s_59))) goto lab18;
++                goto lab12;
++            lab18:
++                c = c6;
++                if (!(eq_s(3, s_60))) goto lab19;
++                goto lab12;
++            lab19:
++                c = c6;
++                if (!(eq_s(3, s_61))) goto lab11;
++            }
++        lab12:
++            c = c_test5;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab11;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab11:
++        c = c1;
++        if (!(len_utf8(p) > 3)) return 0;
++        {   int c_test7 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) return 0;
++                c = ret;
++            }
++            if (!(eq_s(2, s_62))) return 0;
++            c = c_test7;
++        }
++        I_pos = (len_utf8(p) - 1);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) return 0;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemPolish::r_remove_adverbs_ends() {
++    {   int c1 = c;
++        if (!(len_utf8(p) > 4)) goto lab1;
++        {   int c_test2 = c;
++            I_pos = (len_utf8(p) - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab1;
++                c = ret;
++            }
++            {   int c3 = c;
++                if (!(eq_s(3, s_63))) goto lab3;
++                goto lab2;
++            lab3:
++                c = c3;
++                if (!(eq_s(3, s_64))) goto lab1;
++            }
++        lab2:
++            c = c_test2;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c1;
++        if (!(len_utf8(p) > 4)) return 0;
++        {   int c_test4 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) return 0;
++                c = ret;
++            }
++            if (!(eq_s(3, s_65))) return 0;
++            c = c_test4;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) return 0;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemPolish::r_remove_plural_forms() {
++    {   int c1 = c;
++        if (!(len_utf8(p) > 4)) goto lab1;
++        {   int c_test2 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab1;
++                c = ret;
++            }
++            {   int c3 = c;
++                if (!(eq_s(3, s_66))) goto lab3;
++                goto lab2;
++            lab3:
++                c = c3;
++                if (!(eq_s(2, s_67))) goto lab1;
++            }
++        lab2:
++            c = c_test2;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c1;
++        if (!(len_utf8(p) > 4)) return 0;
++        {   int c_test4 = c;
++            I_pos = (len_utf8(p) - 3);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) return 0;
++                c = ret;
++            }
++            if (!(eq_s(3, s_68))) return 0;
++            c = c_test4;
++        }
++        I_pos = (len_utf8(p) - 3);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) return 0;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemPolish::r_remove_general_ends() {
++    {   int c1 = c;
++        if (!(len_utf8(p) > 4)) goto lab1;
++        {   int c_test2 = c;
++            I_pos = (len_utf8(p) - 2);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) goto lab1;
++                c = ret;
++            }
++            {   int c3 = c;
++                if (!(eq_s(2, s_69))) goto lab3;
++                goto lab2;
++            lab3:
++                c = c3;
++                if (!(eq_s(2, s_70))) goto lab1;
++            }
++        lab2:
++            c = c_test2;
++        }
++        I_pos = (len_utf8(p) - 2);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) goto lab1;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c1;
++        if (!(len_utf8(p) > 4)) return 0;
++        {   int c_test4 = c;
++            I_pos = (len_utf8(p) - 1);
++            {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++                if (ret < 0) return 0;
++                c = ret;
++            }
++            {   int c5 = c;
++                if (c == l || p[c] != 'u') goto lab5;
++                c++;
++                goto lab4;
++            lab5:
++                c = c5;
++                if (!(eq_s(2, s_71))) goto lab6;
++                goto lab4;
++            lab6:
++                c = c5;
++                if (c == l || p[c] != 'i') goto lab7;
++                c++;
++                goto lab4;
++            lab7:
++                c = c5;
++                if (c == l || p[c] != 'a') goto lab8;
++                c++;
++                goto lab4;
++            lab8:
++                c = c5;
++                if (!(eq_s(2, s_72))) goto lab9;
++                goto lab4;
++            lab9:
++                c = c5;
++                if (c == l || p[c] != 'y') goto lab10;
++                c++;
++                goto lab4;
++            lab10:
++                c = c5;
++                if (!(eq_s(2, s_73))) return 0;
++            }
++        lab4:
++            c = c_test4;
++        }
++        I_pos = (len_utf8(p) - 1);
++        {   int ret = skip_utf8(p, c, 0, l, + I_pos);
++            if (ret < 0) return 0;
++            c = ret;
++        }
++        bra = c;
++        c = l;
++        ket = c;
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    }
++lab0:
++    return 1;
++}
++
++int Xapian::InternalStemPolish::stem() {
++    {   int c1 = c;
++        {   int ret = r_remove_nouns();
++            if (ret < 0) return ret;
++        }
++        c = c1;
++    }
++    {   int c2 = c;
++        {   int ret = r_remove_dimunitive();
++            if (ret < 0) return ret;
++        }
++        c = c2;
++    }
++    {   int c3 = c;
++        {   int ret = r_remove_adjective_ends();
++            if (ret < 0) return ret;
++        }
++        c = c3;
++    }
++    {   int c4 = c;
++        {   int ret = r_remove_verbs_ends();
++            if (ret < 0) return ret;
++        }
++        c = c4;
++    }
++    {   int c5 = c;
++        {   int ret = r_remove_adverbs_ends();
++            if (ret < 0) return ret;
++        }
++        c = c5;
++    }
++    {   int c6 = c;
++        {   int ret = r_remove_plural_forms();
++            if (ret < 0) return ret;
++        }
++        c = c6;
++    }
++    {   int c7 = c;
++        {   int ret = r_remove_general_ends();
++            if (ret < 0) return ret;
++        }
++        c = c7;
++    }
++    return 1;
++}
++
++Xapian::InternalStemPolish::InternalStemPolish()
++    : I_pos(0)
++{
++}
++
++Xapian::InternalStemPolish::~InternalStemPolish()
++{
++}
++
++std::string
++Xapian::InternalStemPolish::get_description() const
++{
++    return "polish";
++}
+--- a/languages/polish.h
++++ b/languages/polish.h
+@@ -0,0 +1,26 @@
++/* Generated by Snowball 2.0.0 - https://snowballstem.org/ */
++
++
++#include "steminternal.h"
++
++namespace Xapian {
++
++class InternalStemPolish : public SnowballStemImplementation {
++    int I_pos;
++    int r_remove_general_ends();
++    int r_remove_plural_forms();
++    int r_remove_adverbs_ends();
++    int r_remove_verbs_ends();
++    int r_remove_adjective_ends();
++    int r_remove_dimunitive();
++    int r_remove_nouns();
++
++  public:
++
++    InternalStemPolish();
++    ~InternalStemPolish();
++    int stem();
++    std::string get_description() const;
++};
++
++}
+--- a/languages/polish.sbl
++++ b/languages/polish.sbl
+@@ -0,0 +1,232 @@
++// Alias: pl
++
++stringescapes {}
++
++stringdef a' '{U+0105}' //
++stringdef e' '{U+0119}' //
++stringdef l' '{U+0142}' //
++stringdef s' '{U+015b}' //
++stringdef c' '{U+0107}' //
++stringdef o' '{U+00f3}' //
++stringdef ia' 'ia'
++stringdef ie' 'ie'
++
++
++
++externals (stem)
++integers (pos)
++
++
++routines (remove_nouns remove_dimunitive remove_adjective_ends remove_verbs_ends remove_adverbs_ends 
++	remove_plural_forms remove_general_ends)
++
++
++define remove_nouns as (
++			($(len > 7)
++			test ($pos = (len - 5)
++			hop pos
++			('zacja' or 'zacja' or 'zacji'))
++			($pos = (len - 4)
++			hop pos
++			([tolimit] delete))) or
++			($(len > 6)
++			test($pos = (len - 4)
++			hop pos
++			('acja' or 'acji' or 'acj{a'}' or 'tach' or 'anie' or 'enie' or 'eniu' or 'aniu'))
++			($pos = (len -4)
++			hop pos
++			([tolimit] delete))) or
++			($(len > 6)
++			test($pos = (len - 4)
++			hop pos
++			('tyka'))
++			($pos = (len - 2)
++			hop pos
++			([tolimit] delete))
++			) or
++			($(len > 5)
++			test ($pos = (len - 3)
++			hop pos
++			('ach' or 'ami' or 'nia' or 'niu' or 'cia' or 'ciu'))
++			($pos = (len -3)
++			hop pos
++			([tolimit] delete))
++			) or
++			($(len > 5)
++			test ($pos = (len - 3)
++			hop pos
++			('cji' or 'cja' or 'cj{a'}'))
++			($pos = (len - 2)
++			hop pos
++			([tolimit] delete ))) or
++			($(len > 5)
++			test($pos = (len - 2)
++			hop pos
++			('ce' or 'ta'))
++			($pos = (len - 2)
++			hop pos
++			([tolimit] delete))
++			)
++
++)
++
++define remove_dimunitive as (
++		($(len > 6)
++		test ($pos = (len - 5)
++		hop pos
++		('eczek'  or 'iczek' or 'iszek' or 'aszek' or 'uszek')) 
++		($pos = (len - 5)
++		hop pos
++		([tolimit] delete))) or
++		($(len > 6)
++		test ($pos = (len - 4)
++		hop pos
++		('enek' or 'ejek' or 'erek'))
++		($pos = (len - 2)
++		hop pos
++		([tolimit] delete))) or
++		($(len > 4)
++		test ($pos = (len - 2)
++		hop pos
++		('ek' or 'ak'))
++		($pos = (len -2)
++		hop pos
++		([tolimit] delete))
++		)
++)
++
++define remove_adjective_ends as (
++				($(len > 7)
++				test (('naj')
++				$pos = (limit - cursor - 3)
++				hop pos
++				('sze' or 'szy'))
++				(([hop 3] delete)
++				$pos = (limit - cursor - 3)
++				hop pos
++				([tolimit] delete))) or 
++				($(len > 7)
++				test (('naj')
++				$pos = (limit - cursor - 5)
++				hop pos
++				('szych'))
++				(([hop 3] delete)
++				$pos = (len - 5)
++				hop pos
++				([tolimit] delete))) or 
++				($(len > 6)
++				test ($pos = limit - 4
++				hop pos
++				('czny'))
++				($pos = (len - 4)
++				hop pos
++				([tolimit] delete))
++				) or
++				($(len > 5)
++				test($pos = (len - 3)
++				hop pos
++				('owy' or 'owa' or 'owe' or 'ych' or 'ego'))
++				($pos = (len - 3)
++				hop pos
++				([tolimit] delete))) or
++				($(len > 5)
++				test ($pos = (len - 2)
++				hop pos
++				('ej'))
++				($pos = (len - 2)
++				hop pos
++				([tolimit] delete)))
++)
++
++define remove_verbs_ends as(
++			($(len > 5)
++			test ($pos = (limit - 3)
++			hop pos
++			('bym'))
++			($pos = (len - 3)
++			hop pos
++			([tolimit] delete))) or
++			($(len > 5)
++			test ($pos = (len - 3)
++			hop pos
++			('esz' or 'asz' or 'cie' or 'e{s'}{c'}' or 'a{s'}c' or '{l'}em' or 'amy' or 'emy'))
++			($pos = (len - 3)
++			hop pos
++			([tolimit] delete))) or
++			($(len > 3)
++			test ($pos = (len - 2)
++			hop pos
++			('a{c'}' or 'e{c'}' or 'em' or 'am' or 'a{l'}' or 'i{l'}' or 'i{c'}' or '{a'}c'))
++			($pos = (len - 2)
++			hop pos
++			([tolimit] delete))) or
++			($(len > 3)
++			test ($pos = (len - 2)
++			hop pos
++			('aj'))
++			($pos = (len -1)
++			hop pos
++			([tolimit] delete)))
++)
++
++define remove_adverbs_ends as (
++			($(len > 4)
++			test ($pos = (len - 3)
++			hop pos
++			('nie' or 'wie'))
++			($pos = (len - 2)
++			hop pos
++			([tolimit] delete))) or
++			($(len > 4)
++			test ($pos = (len - 2)
++			hop pos
++			('rze'))
++			($pos = (len - 2)
++			hop pos
++			([tolimit] delete)))
++)
++
++define remove_plural_forms as (
++			($(len > 4)
++			test ($pos = (len - 2)
++			hop pos
++			('{o'}w' or 'om'))
++			($pos = (len - 2)
++			hop pos
++			([tolimit] delete))) or
++			($(len > 4)
++			test ($pos = (len - 3)
++			hop pos
++			('ami'))
++			($pos = (len -3)
++			hop pos
++			([tolimit] delete)))
++)
++
++define remove_general_ends as (
++		($(len > 4)
++		test ($pos = (len - 2)
++		hop pos
++		('ia' or 'ie'))
++		($pos = (len - 2)
++		hop pos
++		([tolimit] delete))) or
++		($(len > 4)
++		test ($pos = (len - 1)
++		hop pos
++		('u' or '{a'}' or 'i' or 'a' or '{e'}' or 'y' or '{l'}'))
++		($pos = (len - 1)
++		hop pos
++		([tolimit] delete)))
++)
++
++define stem as (
++		do remove_nouns
++		do remove_dimunitive
++		do remove_adjective_ends
++		do remove_verbs_ends
++		do remove_adverbs_ends
++		do remove_plural_forms
++		do remove_general_ends
++)
++
+--- a/languages/sbl-dispatch.h
++++ b/languages/sbl-dispatch.h
+@@ -1,7 +1,7 @@
+ /** @file
+  *  @brief Map string to language code
+  */
+-/* Warning: This file is generated by ./languages/collate-sbl - do not modify directly! */
++/* Warning: This file is generated by languages/collate-sbl - do not modify directly! */
+ /* Copyright (C) 2007,2012,2013,2015 Olly Betts
+  *
+  * This program is free software; you can redistribute it and/or
+@@ -28,38 +28,41 @@
+     ARMENIAN = 2,
+     BASQUE = 3,
+     CATALAN = 4,
+-    DANISH = 5,
+-    DUTCH = 6,
+-    EARLYENGLISH = 7,
+-    ENGLISH = 8,
+-    FINNISH = 9,
+-    FRENCH = 10,
+-    GERMAN = 11,
+-    GERMAN2 = 12,
+-    HUNGARIAN = 13,
+-    INDONESIAN = 14,
+-    IRISH = 15,
+-    ITALIAN = 16,
+-    KRAAIJ_POHLMANN = 17,
+-    LITHUANIAN = 18,
+-    LOVINS = 19,
+-    NEPALI = 20,
+-    NORWEGIAN = 21,
+-    PORTER = 22,
+-    PORTUGUESE = 23,
+-    ROMANIAN = 24,
+-    RUSSIAN = 25,
+-    SPANISH = 26,
+-    SWEDISH = 27,
+-    TAMIL = 28,
+-    TURKISH = 29
++    CZECH = 5,
++    DANISH = 6,
++    DUTCH = 7,
++    EARLYENGLISH = 8,
++    ENGLISH = 9,
++    FINNISH = 10,
++    FRENCH = 11,
++    GERMAN = 12,
++    GERMAN2 = 13,
++    HUNGARIAN = 14,
++    INDONESIAN = 15,
++    IRISH = 16,
++    ITALIAN = 17,
++    KRAAIJ_POHLMANN = 18,
++    LITHUANIAN = 19,
++    LOVINS = 20,
++    NEPALI = 21,
++    NORWEGIAN = 22,
++    POLISH = 23,
++    PORTER = 24,
++    PORTUGUESE = 25,
++    ROMANIAN = 26,
++    RUSSIAN = 27,
++    SLOVAK = 28,
++    SPANISH = 29,
++    SWEDISH = 30,
++    TAMIL = 31,
++    TURKISH = 32
+ };
+ 
+ static const unsigned char tab[] = {
+     15,
+ 
+-    1,0, (273&255),(273>>8), 1,0, (0&255),(0>>8), (23&255),(23>>8), (143&255),(143>>8), (200&255),(200>>8), (42&255),(42>>8),
+-    (61&255),(61>>8), (109&255),(109>>8), 1,0, (82&255),(82>>8), 1,0, 1,0, (6&255),(6>>8),
++    1,0, (293&255),(293>>8), 1,0, (0&255),(0>>8), (63&255),(63>>8), (149&255),(149>>8), (220&255),(220>>8), (23&255),(23>>8),
++    (42&255),(42>>8), (115&255),(115>>8), 1,0, (88&255),(88>>8), 1,0, 1,0, (6&255),(6>>8),
+ 
+     (1 - 1),
+     NONE, 'n','o','n','e',
+@@ -67,11 +70,6 @@
+     (1 - 1),
+     KRAAIJ_POHLMANN, 'k','r','a','a','i','j','_','p','o','h','l','m','a','n','n',
+ 
+-    (3 - 1),
+-    DUTCH, 'd','u','t','c','h',
+-    IRISH, 'i','r','i','s','h',
+-    TAMIL, 't','a','m','i','l',
+-
+     (2 - 1),
+     ARMENIAN, 'a','r','m','e','n','i','a','n',
+     ROMANIAN, 'r','o','m','a','n','i','a','n',
+@@ -80,6 +78,12 @@
+     HUNGARIAN, 'h','u','n','g','a','r','i','a','n',
+     NORWEGIAN, 'n','o','r','w','e','g','i','a','n',
+ 
++    (4 - 1),
++    CZECH, 'c','z','e','c','h',
++    DUTCH, 'd','u','t','c','h',
++    IRISH, 'i','r','i','s','h',
++    TAMIL, 't','a','m','i','l',
++
+     (2 - 1),
+     DUTCH, 'd','u','t','c','h','_','p','o','r','t','e','r',
+     EARLYENGLISH, 'e','a','r','l','y','e','n','g','l','i','s','h',
+@@ -89,7 +93,7 @@
+     LITHUANIAN, 'l','i','t','h','u','a','n','i','a','n',
+     PORTUGUESE, 'p','o','r','t','u','g','u','e','s','e',
+ 
+-    (8 - 1),
++    (10 - 1),
+     ARABIC, 'a','r','a','b','i','c',
+     BASQUE, 'b','a','s','q','u','e',
+     DANISH, 'd','a','n','i','s','h',
+@@ -97,7 +101,9 @@
+     GERMAN, 'g','e','r','m','a','n',
+     LOVINS, 'l','o','v','i','n','s',
+     NEPALI, 'n','e','p','a','l','i',
++    POLISH, 'p','o','l','i','s','h',
+     PORTER, 'p','o','r','t','e','r',
++    SLOVAK, 's','l','o','v','a','k',
+ 
+     (9 - 1),
+     CATALAN, 'c','a','t','a','l','a','n',
+@@ -110,9 +116,10 @@
+     SWEDISH, 's','w','e','d','i','s','h',
+     TURKISH, 't','u','r','k','i','s','h',
+ 
+-    (26 - 1),
++    (29 - 1),
+     ARABIC, 'a','r',
+     CATALAN, 'c','a',
++    CZECH, 'c','z',
+     DANISH, 'd','a',
+     GERMAN, 'd','e',
+     ENGLISH, 'e','n',
+@@ -131,14 +138,16 @@
+     DUTCH, 'n','l',
+     NORWEGIAN, 'n','n',
+     NORWEGIAN, 'n','o',
++    POLISH, 'p','l',
+     PORTUGUESE, 'p','t',
+     ROMANIAN, 'r','o',
+     RUSSIAN, 'r','u',
++    SLOVAK, 's','k',
+     SWEDISH, 's','v',
+     TAMIL, 't','a',
+     TURKISH, 't','r'
+ };
+ 
+-#define LANGSTRING "arabic armenian basque catalan danish dutch earlyenglish english finnish french german german2 hungarian indonesian irish italian kraaij_pohlmann lithuanian lovins nepali norwegian porter portuguese romanian russian spanish swedish tamil turkish"
++#define LANGSTRING "arabic armenian basque catalan czech danish dutch earlyenglish english finnish french german german2 hungarian indonesian irish italian kraaij_pohlmann lithuanian lovins nepali norwegian polish porter portuguese romanian russian slovak spanish swedish tamil turkish"
+ 
+ #endif
+--- a/languages/slovak.cc
++++ b/languages/slovak.cc
+@@ -0,0 +1,1275 @@
++/* Generated by Snowball 2.0.0 - https://snowballstem.org/ */
++
++
++#include <config.h>
++#include <limits.h>
++#include "slovak.h"
++
++static const symbol s_pool[] = {
++#define s_0_1 0
++0xC3, 0xA1,
++#define s_0_2 2
++0xC3, 0xA4,
++#define s_0_3 4
++0xC3, 0xA9,
++#define s_0_4 6
++0xC3, 0xAD,
++#define s_0_5 8
++0xC3, 0xB3,
++#define s_0_6 10
++0xC3, 0xB4,
++#define s_0_7 12
++0xC3, 0xBA,
++#define s_0_8 14
++0xC3, 0xBD,
++#define s_0_9 16
++0xC4, 0x8D,
++#define s_0_10 18
++0xC4, 0x8F,
++#define s_0_11 20
++0xC4, 0x9B,
++#define s_0_12 22
++0xC4, 0xBA,
++#define s_0_13 24
++0xC4, 0xBE,
++#define s_0_14 26
++0xC5, 0x88,
++#define s_0_15 28
++0xC5, 0x95,
++#define s_0_16 30
++0xC5, 0x99,
++#define s_0_17 32
++0xC5, 0xA1,
++#define s_0_18 34
++0xC5, 0xA5,
++#define s_0_19 36
++0xC5, 0xAF,
++#define s_0_20 38
++0xC5, 0xBE,
++#define s_1_1 40
++0xC3, 0x81,
++#define s_1_2 42
++0xC3, 0x84,
++#define s_1_3 44
++0xC3, 0x89,
++#define s_1_4 46
++0xC3, 0x8D,
++#define s_1_5 48
++0xC3, 0x93,
++#define s_1_6 50
++0xC3, 0x94,
++#define s_1_7 52
++0xC3, 0x9A,
++#define s_1_8 54
++0xC3, 0x9D,
++#define s_1_9 56
++0xC4, 0x8C,
++#define s_1_10 58
++0xC4, 0x8E,
++#define s_1_11 60
++0xC4, 0x9A,
++#define s_1_12 62
++0xC4, 0xB9,
++#define s_1_13 64
++0xC4, 0xBD,
++#define s_1_14 66
++0xC4, 0xBE,
++#define s_1_15 68
++0xC5, 0x94,
++#define s_1_16 70
++0xC5, 0x98,
++#define s_1_17 72
++0xC5, 0xA0,
++#define s_1_18 74
++0xC5, 0xA4,
++#define s_1_19 76
++0xC5, 0xAE,
++#define s_1_20 78
++0xC5, 0xBD,
++#define s_2_0 80
++'b', 'a', 'b', 'i', 'c', 'k', 'a',
++#define s_2_1 87
++'b', 'a', 'b', 'i', 'e', 'k',
++#define s_2_2 s_2_3
++#define s_2_3 93
++'b', 'o', 'l', 'a',
++#define s_2_4 97
++'b', 'o', 'l', 'o',
++#define s_2_5 s_2_6
++#define s_2_6 s_2_7
++#define s_2_7 s_2_8
++#define s_2_8 101
++'b', 'u', 'd', 'e', 'm', 'e',
++#define s_2_9 107
++'b', 'u', 'd', 'e', 's',
++#define s_2_10 112
++'b', 'u', 'd', 'e', 't', 'e',
++#define s_2_11 118
++'b', 'u', 'd', 'm', 'e',
++#define s_2_12 123
++'b', 'u', 'd', 't', 'e',
++#define s_2_13 128
++'b', 'u', 'd', 'u',
++#define s_2_14 s_2_15
++#define s_2_15 132
++'c', 'h', 'o', 'd', 't', 'e',
++#define s_2_16 138
++'d', 'l', 'a', 'n',
++#define s_2_17 s_2_18
++#define s_2_18 s_2_19
++#define s_2_19 142
++'i', 'd', 'e', 'm', 'e',
++#define s_2_20 147
++'i', 'd', 'e', 's',
++#define s_2_21 151
++'i', 'd', 'e', 't', 'e',
++#define s_2_22 s_2_23
++#define s_2_23 s_2_24
++#define s_2_24 156
++'i', 'd', 'u', 'c', 'a',
++#define s_2_25 161
++'i', 'd', 'u', 'c', 'e',
++#define s_2_26 166
++'i', 'd', 'u', 'c', 'i',
++#define s_2_27 171
++'i', 's', 'i', 'e', 'l',
++#define s_2_28 176
++'i', 's', 'l', 'a',
++#define s_2_29 180
++'i', 's', 'l', 'i',
++#define s_2_30 184
++'i', 's', 'l', 'o',
++#define s_2_31 s_2_32
++#define s_2_32 188
++'j', 'e', 'd', 'i', 'a',
++#define s_2_33 193
++'j', 'e', 'd', 'l', 'a',
++#define s_2_34 198
++'j', 'e', 'd', 'l', 'i',
++#define s_2_35 203
++'j', 'e', 'd', 'l', 'o',
++#define s_2_36 208
++'j', 'e', 'd', 'o', 'l',
++#define s_2_37 s_2_38
++#define s_2_38 213
++'j', 'e', 'd', 'z', 'm', 'e',
++#define s_2_39 219
++'j', 'e', 'd', 'z', 't', 'e',
++#define s_2_40 s_2_41
++#define s_2_41 225
++'j', 'e', 'm', 'e',
++#define s_2_42 229
++'j', 'e', 's',
++#define s_2_43 232
++'j', 'e', 't', 'e',
++#define s_2_44 s_2_45
++#define s_2_45 s_2_46
++#define s_2_46 236
++'m', 'a', 'j', 'e', 't', 'o', 'k',
++#define s_2_47 243
++'m', 'a', 'j', 'm', 'e',
++#define s_2_48 248
++'m', 'a', 'j', 't', 'e',
++#define s_2_49 253
++'m', 'a', 'j', 'u',
++#define s_2_50 s_2_51
++#define s_2_51 257
++'m', 'a', 'l', 'a',
++#define s_2_52 261
++'m', 'a', 'l', 'i',
++#define s_2_53 265
++'m', 'a', 'l', 'o',
++#define s_2_54 s_2_55
++#define s_2_55 269
++'m', 'a', 'm', 'e',
++#define s_2_56 273
++'m', 'a', 'm', 'i', 'c', 'k', 'a',
++#define s_2_57 280
++'m', 'a', 'm', 'k', 'a',
++#define s_2_58 285
++'m', 'a', 's',
++#define s_2_59 288
++'m', 'a', 't', 'e',
++#define s_2_60 292
++'m', 'a', 't', 'i', 'c', 'k', 'a',
++#define s_2_61 299
++'m', 'a', 't', 'k', 'a',
++#define s_2_62 304
++'m', 'e', 's', 't', 'e',
++#define s_2_63 309
++'m', 'i', 'e', 's', 't',
++#define s_2_64 s_2_65
++#define s_2_65 314
++'p', 'o', 'd', 'm', 'e',
++#define s_2_66 319
++'p', 'o', 'd', 't', 'e',
++#define s_2_67 s_2_68
++#define s_2_68 s_2_69
++#define s_2_69 324
++'p', 'o', 'j', 'd', 'e', 'm', 'e',
++#define s_2_70 331
++'p', 'o', 'j', 'd', 'e', 's',
++#define s_2_71 337
++'p', 'o', 'j', 'd', 'e', 't', 'e',
++#define s_2_72 344
++'p', 'o', 'j', 'd', 'u',
++#define s_2_73 (s_2_27 + 1)
++#define s_2_74 (s_2_27 + 1)
++#define s_2_75 (s_2_28 + 1)
++#define s_2_76 (s_2_29 + 1)
++#define s_2_77 (s_2_30 + 1)
++#define s_2_78 349
++'s', 'm', 'e',
++#define s_2_79 352
++'s', 'o', 'm',
++#define s_2_80 s_2_81
++#define s_2_81 355
++'s', 'r', 'a', 'l', 'i',
++#define s_2_82 (s_2_62 + 2)
++#define s_2_83 360
++'s', 'u',
++#define s_2_84 362
++'z', 'i', 'e', 'n',
++#define s_3_0 366
++'b', 'e', 'z',
++#define s_3_1 369
++'c', 'e', 'z',
++#define s_3_2 372
++'d', 'o',
++#define s_3_3 374
++'n', 'a', 'd',
++#define s_3_4 377
++'n', 'a', 'j',
++#define s_3_5 380
++'n', 'e',
++#define s_3_6 382
++'o', 'b',
++#define s_3_7 (s_3_9 + 1)
++#define s_3_8 s_3_9
++#define s_3_9 384
++'p', 'o', 'd',
++#define s_3_10 387
++'p', 'r', 'e',
++#define s_3_11 390
++'p', 'r', 'i',
++#define s_3_12 393
++'p', 'r', 'o', 't', 'i',
++#define s_3_13 398
++'r', 'o', 'z',
++#define s_3_14 401
++'v', 'y',
++#define s_3_15 403
++'v', 'z',
++#define s_3_16 405
++'z', 'a',
++#define s_4_0 (s_4_1 + 1)
++#define s_4_1 (s_4_2 + 3)
++#define s_4_2 407
++'e', 'j', 's', 'i', 'a',
++#define s_4_3 (s_4_4 + 2)
++#define s_4_4 412
++'i', 'n', 'o', 'v', 'i', 'a',
++#define s_4_5 418
++'s', 'k', 'a',
++#define s_4_6 (s_4_7 + 2)
++#define s_4_7 421
++'o', 'v', 'a', 'l', 'a',
++#define s_4_8 426
++'i', 'l', 'a',
++#define s_4_9 s_4_59
++#define s_4_10 s_4_43
++#define s_4_11 (s_4_7 + 1)
++#define s_4_12 429
++'e', 'n', 'i', 'e', 'c',
++#define s_4_13 434
++'u', 'j', 'u', 'c',
++#define s_4_14 s_4_2
++#define s_4_15 438
++'e', 'n', 'c', 'e',
++#define s_4_16 (s_4_12 + 2)
++#define s_4_17 (s_4_18 + 2)
++#define s_4_18 s_4_101
++#define s_4_19 s_4_25
++#define s_4_20 (s_4_21 + 1)
++#define s_4_21 (s_4_22 + 2)
++#define s_4_22 442
++'a', 'v', 'a', 'm', 'e',
++#define s_4_23 (s_4_24 + 1)
++#define s_4_24 447
++'i', 'e', 'm', 'e',
++#define s_4_25 451
++'u', 'j', 'e', 'm', 'e',
++#define s_4_26 456
++'i', 'm', 'e',
++#define s_4_27 (s_4_28 + 1)
++#define s_4_28 459
++'u', 'j', 'm', 'e',
++#define s_4_29 s_4_72
++#define s_4_30 (s_4_31 + 1)
++#define s_4_31 (s_4_32 + 2)
++#define s_4_32 463
++'a', 'v', 'a', 't', 'e',
++#define s_4_33 (s_4_34 + 1)
++#define s_4_34 468
++'i', 'e', 't', 'e',
++#define s_4_35 472
++'u', 'j', 'e', 't', 'e',
++#define s_4_36 477
++'i', 't', 'e',
++#define s_4_37 (s_4_38 + 1)
++#define s_4_38 480
++'u', 'j', 't', 'e',
++#define s_4_39 (s_4_40 + 1)
++#define s_4_40 s_4_74
++#define s_4_41 (s_4_42 + 1)
++#define s_4_42 484
++'i', 'a', 'c', 'h',
++#define s_4_43 488
++'a', 't', 'a', 'c', 'h',
++#define s_4_44 (s_4_45 + 3)
++#define s_4_45 493
++'e', 'j', 's', 'i', 'c', 'h',
++#define s_4_46 (s_4_47 + 3)
++#define s_4_47 499
++'e', 'n', 'c', 'o', 'c', 'h',
++#define s_4_48 505
++'i', 'n', 'o', 'c', 'h',
++#define s_4_49 (s_4_50 + 2)
++#define s_4_50 510
++'i', 'n', 'y', 'c', 'h',
++#define s_4_51 515
++'o', 'v', 'y', 'c', 'h',
++#define s_4_52 s_4_1
++#define s_4_53 (s_4_54 + 2)
++#define s_4_54 520
++'o', 'v', 'a', 'l', 'i',
++#define s_4_55 525
++'i', 'l', 'i',
++#define s_4_56 (s_4_57 + 1)
++#define s_4_57 (s_4_58 + 3)
++#define s_4_58 528
++'e', 'n', 'c', 'a', 'm', 'i',
++#define s_4_59 534
++'i', 'n', 'a', 'm', 'i',
++#define s_4_60 539
++'a', 't', 'a', 'm', 'i',
++#define s_4_61 (s_4_62 + 3)
++#define s_4_62 544
++'e', 'j', 's', 'i', 'm', 'i',
++#define s_4_63 (s_4_64 + 2)
++#define s_4_64 550
++'i', 'n', 'y', 'm', 'i',
++#define s_4_65 555
++'o', 'v', 'y', 'm', 'i',
++#define s_4_66 560
++'i', 'n', 'i',
++#define s_4_67 s_4_2
++#define s_4_68 563
++'a', 't', 'i',
++#define s_4_69 s_4_3
++#define s_4_70 s_4_4
++#define s_4_71 s_4_2
++#define s_4_72 566
++'i', 'n', 'e', 'j',
++#define s_4_73 570
++'e', 'j', 's', 'e', 'j',
++#define s_4_74 575
++'o', 'v', 'e', 'j',
++#define s_4_75 s_4_6
++#define s_4_76 s_4_7
++#define s_4_77 s_4_8
++#define s_4_78 s_4_20
++#define s_4_79 s_4_21
++#define s_4_80 579
++'i', 'a', 'm',
++#define s_4_81 s_4_60
++#define s_4_82 s_4_22
++#define s_4_83 s_4_24
++#define s_4_84 s_4_25
++#define s_4_85 s_4_26
++#define s_4_86 s_4_62
++#define s_4_87 (s_4_88 + 3)
++#define s_4_88 582
++'e', 'n', 'c', 'o', 'm',
++#define s_4_89 587
++'i', 'n', 'o', 'm',
++#define s_4_90 591
++'e', 'j', 's', 'o', 'm',
++#define s_4_91 596
++'a', 't', 'o', 'm',
++#define s_4_92 600
++'o', 'v', 'o', 'm',
++#define s_4_93 s_4_63
++#define s_4_94 s_4_64
++#define s_4_95 s_4_65
++#define s_4_96 (s_4_4 + 1)
++#define s_4_97 s_4_4
++#define s_4_98 (s_4_99 + 1)
++#define s_4_99 (s_4_100 + 1)
++#define s_4_100 (s_4_101 + 3)
++#define s_4_101 604
++'e', 'j', 's', 'i', 'e', 'h', 'o',
++#define s_4_102 611
++'i', 'n', 'h', 'o',
++#define s_4_103 615
++'o', 'v', 'h', 'o',
++#define s_4_104 (s_4_105 + 2)
++#define s_4_105 619
++'o', 'v', 'a', 'l', 'o',
++#define s_4_106 624
++'i', 'l', 'o',
++#define s_4_107 s_4_4
++#define s_4_108 (s_4_92 + 1)
++#define s_4_109 s_4_92
++#define s_4_110 (s_4_111 + 2)
++#define s_4_111 627
++'a', 'v', 'a', 's',
++#define s_4_112 (s_4_113 + 1)
++#define s_4_113 631
++'i', 'e', 's',
++#define s_4_114 634
++'u', 'j', 'e', 's',
++#define s_4_115 638
++'i', 's',
++#define s_4_116 s_4_10
++#define s_4_117 s_4_36
++#define s_4_118 (s_4_13 + 2)
++#define s_4_119 (s_4_120 + 3)
++#define s_4_120 640
++'e', 'j', 's', 'i', 'u',
++#define s_4_121 (s_4_122 + 2)
++#define s_4_122 645
++'a', 'v', 'a', 'j', 'u',
++#define s_4_123 s_4_13
++#define s_4_124 (s_4_125 + 1)
++#define s_4_125 (s_4_126 + 1)
++#define s_4_126 (s_4_127 + 3)
++#define s_4_127 650
++'e', 'j', 's', 'i', 'e', 'm', 'u',
++#define s_4_128 657
++'i', 'n', 'm', 'u',
++#define s_4_129 661
++'o', 'v', 'm', 'u',
++#define s_4_130 665
++'i', 'n', 'u',
++#define s_4_131 (s_4_132 + 2)
++#define s_4_132 668
++'i', 'n', 'o', 'u',
++#define s_4_133 672
++'e', 'j', 's', 'o', 'u',
++#define s_4_134 677
++'o', 'v', 'o', 'u',
++#define s_4_135 681
++'a', 't', 'u',
++#define s_4_136 (s_4_137 + 1)
++#define s_4_137 684
++'o', 'v', 'u',
++#define s_4_138 (s_4_3 + 1)
++#define s_4_139 s_4_3
++#define s_4_140 s_4_4
++#define s_4_141 s_4_49
++#define s_4_142 s_4_51
++};
++
++
++static const struct among a_0[21] =
++{
++/*  0 */ { 0, 0, -1, 15},
++/*  1 */ { 2, s_0_1, 0, 1},
++/*  2 */ { 2, s_0_2, 0, 1},
++/*  3 */ { 2, s_0_3, 0, 4},
++/*  4 */ { 2, s_0_4, 0, 5},
++/*  5 */ { 2, s_0_5, 0, 8},
++/*  6 */ { 2, s_0_6, 0, 8},
++/*  7 */ { 2, s_0_7, 0, 12},
++/*  8 */ { 2, s_0_8, 0, 13},
++/*  9 */ { 2, s_0_9, 0, 2},
++/* 10 */ { 2, s_0_10, 0, 3},
++/* 11 */ { 2, s_0_11, 0, 4},
++/* 12 */ { 2, s_0_12, 0, 6},
++/* 13 */ { 2, s_0_13, 0, 6},
++/* 14 */ { 2, s_0_14, 0, 7},
++/* 15 */ { 2, s_0_15, 0, 9},
++/* 16 */ { 2, s_0_16, 0, 9},
++/* 17 */ { 2, s_0_17, 0, 10},
++/* 18 */ { 2, s_0_18, 0, 11},
++/* 19 */ { 2, s_0_19, 0, 12},
++/* 20 */ { 2, s_0_20, 0, 14}
++};
++
++
++static const struct among a_1[21] =
++{
++/*  0 */ { 0, 0, -1, 21},
++/*  1 */ { 2, s_1_1, 0, 1},
++/*  2 */ { 2, s_1_2, 0, 2},
++/*  3 */ { 2, s_1_3, 0, 5},
++/*  4 */ { 2, s_1_4, 0, 7},
++/*  5 */ { 2, s_1_5, 0, 12},
++/*  6 */ { 2, s_1_6, 0, 11},
++/*  7 */ { 2, s_1_7, 0, 17},
++/*  8 */ { 2, s_1_8, 0, 19},
++/*  9 */ { 2, s_1_9, 0, 3},
++/* 10 */ { 2, s_1_10, 0, 4},
++/* 11 */ { 2, s_1_11, 0, 6},
++/* 12 */ { 2, s_1_12, 0, 8},
++/* 13 */ { 2, s_1_13, 0, 10},
++/* 14 */ { 2, s_1_14, 0, 9},
++/* 15 */ { 2, s_1_15, 0, 13},
++/* 16 */ { 2, s_1_16, 0, 14},
++/* 17 */ { 2, s_1_17, 0, 15},
++/* 18 */ { 2, s_1_18, 0, 16},
++/* 19 */ { 2, s_1_19, 0, 18},
++/* 20 */ { 2, s_1_20, 0, 20}
++};
++
++
++static const struct among a_2[85] =
++{
++/*  0 */ { 7, s_2_0, -1, 5},
++/*  1 */ { 6, s_2_1, -1, 5},
++/*  2 */ { 3, s_2_2, -1, 1},
++/*  3 */ { 4, s_2_3, 2, 1},
++/*  4 */ { 4, s_2_4, 2, 1},
++/*  5 */ { 3, s_2_5, -1, 1},
++/*  6 */ { 4, s_2_6, 5, 1},
++/*  7 */ { 5, s_2_7, 6, 1},
++/*  8 */ { 6, s_2_8, 7, 1},
++/*  9 */ { 5, s_2_9, 6, 1},
++/* 10 */ { 6, s_2_10, 6, 1},
++/* 11 */ { 5, s_2_11, 5, 1},
++/* 12 */ { 5, s_2_12, 5, 1},
++/* 13 */ { 4, s_2_13, 5, 1},
++/* 14 */ { 4, s_2_14, -1, 3},
++/* 15 */ { 6, s_2_15, 14, 3},
++/* 16 */ { 4, s_2_16, -1, 6},
++/* 17 */ { 3, s_2_17, -1, 3},
++/* 18 */ { 4, s_2_18, 17, 3},
++/* 19 */ { 5, s_2_19, 18, 3},
++/* 20 */ { 4, s_2_20, 17, 3},
++/* 21 */ { 5, s_2_21, 17, 3},
++/* 22 */ { 3, s_2_22, -1, 3},
++/* 23 */ { 4, s_2_23, 22, 3},
++/* 24 */ { 5, s_2_24, 23, 3},
++/* 25 */ { 5, s_2_25, 23, 3},
++/* 26 */ { 5, s_2_26, 23, 3},
++/* 27 */ { 5, s_2_27, -1, 3},
++/* 28 */ { 4, s_2_28, -1, 3},
++/* 29 */ { 4, s_2_29, -1, 3},
++/* 30 */ { 4, s_2_30, -1, 3},
++/* 31 */ { 2, s_2_31, -1, 1},
++/* 32 */ { 5, s_2_32, 31, 4},
++/* 33 */ { 5, s_2_33, 31, 4},
++/* 34 */ { 5, s_2_34, 31, 4},
++/* 35 */ { 5, s_2_35, 31, 4},
++/* 36 */ { 5, s_2_36, 31, 4},
++/* 37 */ { 4, s_2_37, 31, 4},
++/* 38 */ { 6, s_2_38, 37, 4},
++/* 39 */ { 6, s_2_39, 37, 4},
++/* 40 */ { 3, s_2_40, 31, 4},
++/* 41 */ { 4, s_2_41, 40, 4},
++/* 42 */ { 3, s_2_42, 31, 4},
++/* 43 */ { 4, s_2_43, 31, 4},
++/* 44 */ { 2, s_2_44, -1, 2},
++/* 45 */ { 3, s_2_45, 44, 2},
++/* 46 */ { 7, s_2_46, 45, 8},
++/* 47 */ { 5, s_2_47, 45, 2},
++/* 48 */ { 5, s_2_48, 45, 2},
++/* 49 */ { 4, s_2_49, 45, 2},
++/* 50 */ { 3, s_2_50, 44, 2},
++/* 51 */ { 4, s_2_51, 50, 2},
++/* 52 */ { 4, s_2_52, 50, 2},
++/* 53 */ { 4, s_2_53, 50, 2},
++/* 54 */ { 3, s_2_54, 44, 2},
++/* 55 */ { 4, s_2_55, 54, 2},
++/* 56 */ { 7, s_2_56, 54, 7},
++/* 57 */ { 5, s_2_57, 54, 7},
++/* 58 */ { 3, s_2_58, 44, 2},
++/* 59 */ { 4, s_2_59, 44, 2},
++/* 60 */ { 7, s_2_60, 44, 7},
++/* 61 */ { 5, s_2_61, 44, 7},
++/* 62 */ { 5, s_2_62, -1, 9},
++/* 63 */ { 5, s_2_63, -1, 9},
++/* 64 */ { 3, s_2_64, -1, 3},
++/* 65 */ { 5, s_2_65, 64, 3},
++/* 66 */ { 5, s_2_66, 64, 3},
++/* 67 */ { 5, s_2_67, -1, 3},
++/* 68 */ { 6, s_2_68, 67, 3},
++/* 69 */ { 7, s_2_69, 68, 3},
++/* 70 */ { 6, s_2_70, 67, 3},
++/* 71 */ { 7, s_2_71, 67, 3},
++/* 72 */ { 5, s_2_72, -1, 3},
++/* 73 */ { 2, s_2_73, -1, 1},
++/* 74 */ { 4, s_2_74, 73, 3},
++/* 75 */ { 3, s_2_75, -1, 3},
++/* 76 */ { 3, s_2_76, -1, 3},
++/* 77 */ { 3, s_2_77, -1, 3},
++/* 78 */ { 3, s_2_78, -1, 1},
++/* 79 */ { 3, s_2_79, -1, 1},
++/* 80 */ { 4, s_2_80, -1, 10},
++/* 81 */ { 5, s_2_81, 80, 10},
++/* 82 */ { 3, s_2_82, -1, 1},
++/* 83 */ { 2, s_2_83, -1, 1},
++/* 84 */ { 4, s_2_84, -1, 11}
++};
++
++
++static const struct among a_3[17] =
++{
++/*  0 */ { 3, s_3_0, -1, 2},
++/*  1 */ { 3, s_3_1, -1, 2},
++/*  2 */ { 2, s_3_2, -1, 3},
++/*  3 */ { 3, s_3_3, -1, 2},
++/*  4 */ { 3, s_3_4, -1, 2},
++/*  5 */ { 2, s_3_5, -1, 3},
++/*  6 */ { 2, s_3_6, -1, 3},
++/*  7 */ { 2, s_3_7, -1, 3},
++/*  8 */ { 2, s_3_8, -1, 3},
++/*  9 */ { 3, s_3_9, 8, 2},
++/* 10 */ { 3, s_3_10, -1, 2},
++/* 11 */ { 3, s_3_11, -1, 2},
++/* 12 */ { 5, s_3_12, -1, 1},
++/* 13 */ { 3, s_3_13, -1, 2},
++/* 14 */ { 2, s_3_14, -1, 3},
++/* 15 */ { 2, s_3_15, -1, 3},
++/* 16 */ { 2, s_3_16, -1, 3}
++};
++
++
++static const struct among a_4[143] =
++{
++/*  0 */ { 1, s_4_0, -1, 1},
++/*  1 */ { 2, s_4_1, 0, 1},
++/*  2 */ { 5, s_4_2, 1, 1},
++/*  3 */ { 4, s_4_3, 1, 1},
++/*  4 */ { 6, s_4_4, 3, 1},
++/*  5 */ { 3, s_4_5, 0, 1},
++/*  6 */ { 3, s_4_6, 0, 1},
++/*  7 */ { 5, s_4_7, 6, 1},
++/*  8 */ { 3, s_4_8, 0, 1},
++/*  9 */ { 3, s_4_9, 0, 1},
++/* 10 */ { 3, s_4_10, 0, 1},
++/* 11 */ { 2, s_4_11, 0, 1},
++/* 12 */ { 5, s_4_12, -1, 1},
++/* 13 */ { 4, s_4_13, -1, 1},
++/* 14 */ { 1, s_4_14, -1, 1},
++/* 15 */ { 4, s_4_15, 14, 1},
++/* 16 */ { 2, s_4_16, 14, 1},
++/* 17 */ { 3, s_4_17, 16, 1},
++/* 18 */ { 5, s_4_18, 17, 1},
++/* 19 */ { 3, s_4_19, 14, 1},
++/* 20 */ { 2, s_4_20, 14, 1},
++/* 21 */ { 3, s_4_21, 20, 1},
++/* 22 */ { 5, s_4_22, 21, 1},
++/* 23 */ { 3, s_4_23, 20, 1},
++/* 24 */ { 4, s_4_24, 23, 1},
++/* 25 */ { 5, s_4_25, 23, 1},
++/* 26 */ { 3, s_4_26, 20, 1},
++/* 27 */ { 3, s_4_27, 20, 1},
++/* 28 */ { 4, s_4_28, 27, 1},
++/* 29 */ { 3, s_4_29, 14, 1},
++/* 30 */ { 2, s_4_30, 14, 1},
++/* 31 */ { 3, s_4_31, 30, 1},
++/* 32 */ { 5, s_4_32, 31, 1},
++/* 33 */ { 3, s_4_33, 30, 1},
++/* 34 */ { 4, s_4_34, 33, 1},
++/* 35 */ { 5, s_4_35, 33, 1},
++/* 36 */ { 3, s_4_36, 30, 1},
++/* 37 */ { 3, s_4_37, 30, 1},
++/* 38 */ { 4, s_4_38, 37, 1},
++/* 39 */ { 2, s_4_39, 14, 1},
++/* 40 */ { 3, s_4_40, 39, 1},
++/* 41 */ { 3, s_4_41, -1, 1},
++/* 42 */ { 4, s_4_42, 41, 1},
++/* 43 */ { 5, s_4_43, 41, 1},
++/* 44 */ { 3, s_4_44, -1, 1},
++/* 45 */ { 6, s_4_45, 44, 1},
++/* 46 */ { 3, s_4_46, -1, 1},
++/* 47 */ { 6, s_4_47, 46, 1},
++/* 48 */ { 5, s_4_48, 46, 1},
++/* 49 */ { 3, s_4_49, -1, 1},
++/* 50 */ { 5, s_4_50, 49, 1},
++/* 51 */ { 5, s_4_51, 49, 1},
++/* 52 */ { 1, s_4_52, -1, 1},
++/* 53 */ { 3, s_4_53, 52, 1},
++/* 54 */ { 5, s_4_54, 53, 1},
++/* 55 */ { 3, s_4_55, 52, 1},
++/* 56 */ { 2, s_4_56, 52, 1},
++/* 57 */ { 3, s_4_57, 56, 1},
++/* 58 */ { 6, s_4_58, 57, 1},
++/* 59 */ { 5, s_4_59, 57, 1},
++/* 60 */ { 5, s_4_60, 57, 1},
++/* 61 */ { 3, s_4_61, 56, 1},
++/* 62 */ { 6, s_4_62, 61, 1},
++/* 63 */ { 3, s_4_63, 56, 1},
++/* 64 */ { 5, s_4_64, 63, 1},
++/* 65 */ { 5, s_4_65, 63, 1},
++/* 66 */ { 3, s_4_66, 52, 1},
++/* 67 */ { 4, s_4_67, 52, 1},
++/* 68 */ { 3, s_4_68, 52, 1},
++/* 69 */ { 3, s_4_69, 52, 1},
++/* 70 */ { 5, s_4_70, 69, 1},
++/* 71 */ { 2, s_4_71, -1, 1},
++/* 72 */ { 4, s_4_72, 71, 1},
++/* 73 */ { 5, s_4_73, 71, 1},
++/* 74 */ { 4, s_4_74, 71, 1},
++/* 75 */ { 2, s_4_75, -1, 1},
++/* 76 */ { 4, s_4_76, 75, 1},
++/* 77 */ { 2, s_4_77, -1, 1},
++/* 78 */ { 1, s_4_78, -1, 1},
++/* 79 */ { 2, s_4_79, 78, 1},
++/* 80 */ { 3, s_4_80, 79, 1},
++/* 81 */ { 4, s_4_81, 79, 1},
++/* 82 */ { 4, s_4_82, 79, 1},
++/* 83 */ { 3, s_4_83, 78, 1},
++/* 84 */ { 4, s_4_84, 78, 1},
++/* 85 */ { 2, s_4_85, 78, 1},
++/* 86 */ { 5, s_4_86, 85, 1},
++/* 87 */ { 2, s_4_87, 78, 1},
++/* 88 */ { 5, s_4_88, 87, 1},
++/* 89 */ { 4, s_4_89, 87, 1},
++/* 90 */ { 5, s_4_90, 87, 1},
++/* 91 */ { 4, s_4_91, 87, 1},
++/* 92 */ { 4, s_4_92, 87, 1},
++/* 93 */ { 2, s_4_93, 78, 1},
++/* 94 */ { 4, s_4_94, 93, 1},
++/* 95 */ { 4, s_4_95, 93, 1},
++/* 96 */ { 1, s_4_96, -1, 1},
++/* 97 */ { 2, s_4_97, 96, 1},
++/* 98 */ { 2, s_4_98, -1, 1},
++/* 99 */ { 3, s_4_99, 98, 1},
++/*100 */ { 4, s_4_100, 99, 1},
++/*101 */ { 7, s_4_101, 100, 1},
++/*102 */ { 4, s_4_102, 98, 1},
++/*103 */ { 4, s_4_103, 98, 1},
++/*104 */ { 3, s_4_104, -1, 1},
++/*105 */ { 5, s_4_105, 104, 1},
++/*106 */ { 3, s_4_106, -1, 1},
++/*107 */ { 3, s_4_107, -1, 1},
++/*108 */ { 2, s_4_108, -1, 1},
++/*109 */ { 3, s_4_109, 108, 1},
++/*110 */ { 2, s_4_110, -1, 1},
++/*111 */ { 4, s_4_111, 110, 1},
++/*112 */ { 2, s_4_112, -1, 1},
++/*113 */ { 3, s_4_113, 112, 1},
++/*114 */ { 4, s_4_114, 112, 1},
++/*115 */ { 2, s_4_115, -1, 1},
++/*116 */ { 2, s_4_116, -1, 1},
++/*117 */ { 2, s_4_117, -1, 1},
++/*118 */ { 1, s_4_118, -1, 1},
++/*119 */ { 2, s_4_119, 118, 1},
++/*120 */ { 5, s_4_120, 119, 1},
++/*121 */ { 3, s_4_121, 118, 1},
++/*122 */ { 5, s_4_122, 121, 1},
++/*123 */ { 3, s_4_123, 118, 1},
++/*124 */ { 2, s_4_124, 118, 1},
++/*125 */ { 3, s_4_125, 124, 1},
++/*126 */ { 4, s_4_126, 125, 1},
++/*127 */ { 7, s_4_127, 126, 1},
++/*128 */ { 4, s_4_128, 124, 1},
++/*129 */ { 4, s_4_129, 124, 1},
++/*130 */ { 3, s_4_130, 118, 1},
++/*131 */ { 2, s_4_131, 118, 1},
++/*132 */ { 4, s_4_132, 131, 1},
++/*133 */ { 5, s_4_133, 131, 1},
++/*134 */ { 4, s_4_134, 131, 1},
++/*135 */ { 3, s_4_135, 118, 1},
++/*136 */ { 2, s_4_136, 118, 1},
++/*137 */ { 3, s_4_137, 136, 1},
++/*138 */ { 1, s_4_138, -1, 1},
++/*139 */ { 2, s_4_139, 138, 1},
++/*140 */ { 4, s_4_140, 139, 1},
++/*141 */ { 1, s_4_141, -1, 1},
++/*142 */ { 3, s_4_142, 141, 1}
++};
++
++static const unsigned char g_vowel[] = { 17, 65, 16, 1 };
++
++static const symbol s_0[] = { 'a' };
++static const symbol s_1[] = { 'c' };
++static const symbol s_2[] = { 'd' };
++static const symbol s_3[] = { 'e' };
++static const symbol s_4[] = { 'i' };
++static const symbol s_5[] = { 'l' };
++static const symbol s_6[] = { 'n' };
++static const symbol s_7[] = { 'o' };
++static const symbol s_8[] = { 'r' };
++static const symbol s_9[] = { 's' };
++static const symbol s_10[] = { 't' };
++static const symbol s_11[] = { 'u' };
++static const symbol s_12[] = { 'y' };
++static const symbol s_13[] = { 'z' };
++static const symbol s_14[] = { 0xC3, 0xA1 };
++static const symbol s_15[] = { 0xC3, 0xA4 };
++static const symbol s_16[] = { 0xC4, 0x8D };
++static const symbol s_17[] = { 0xC4, 0x8F };
++static const symbol s_18[] = { 0xC3, 0xA9 };
++static const symbol s_19[] = { 0xC4, 0x9B };
++static const symbol s_20[] = { 0xC3, 0xAD };
++static const symbol s_21[] = { 0xC4, 0xBA };
++static const symbol s_22[] = { 0xC4, 0xBE };
++static const symbol s_23[] = { 0xC5, 0x88 };
++static const symbol s_24[] = { 0xC3, 0xB4 };
++static const symbol s_25[] = { 0xC3, 0xB3 };
++static const symbol s_26[] = { 0xC5, 0x95 };
++static const symbol s_27[] = { 0xC5, 0x99 };
++static const symbol s_28[] = { 0xC5, 0xA1 };
++static const symbol s_29[] = { 0xC5, 0xA5 };
++static const symbol s_30[] = { 0xC3, 0xBA };
++static const symbol s_31[] = { 0xC5, 0xAF };
++static const symbol s_32[] = { 0xC3, 0xBD };
++static const symbol s_33[] = { 0xC5, 0xBE };
++static const symbol s_34[] = { 'b', 'y', 't' };
++static const symbol s_35[] = { 'm', 'a', 't' };
++static const symbol s_36[] = { 'i', 's', 't' };
++static const symbol s_37[] = { 'j', 'e', 's', 't' };
++static const symbol s_38[] = { 'b', 'a', 'b', 'k' };
++static const symbol s_39[] = { 'd', 'l', 'a', 'n' };
++static const symbol s_40[] = { 'm', 'a', 'm' };
++static const symbol s_41[] = { 'm', 'a', 'j', 'e', 't', 'k' };
++static const symbol s_42[] = { 'm', 'e', 's', 't' };
++static const symbol s_43[] = { 's', 'e', 'r' };
++static const symbol s_44[] = { 'z', 'e', 'n' };
++
++int Xapian::InternalStemSlovak::r_un_accent() {
++    int among_var;
++    while(1) {
++        int c1 = c;
++        bra = c;
++        among_var = find_among(s_pool, a_0, 21, 0, 0);
++        if (!(among_var)) goto lab0;
++        ket = c;
++        switch (among_var) {
++            case 1:
++                {   int ret = slice_from_s(1, s_0);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 2:
++                {   int ret = slice_from_s(1, s_1);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 3:
++                {   int ret = slice_from_s(1, s_2);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 4:
++                {   int ret = slice_from_s(1, s_3);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 5:
++                {   int ret = slice_from_s(1, s_4);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 6:
++                {   int ret = slice_from_s(1, s_5);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 7:
++                {   int ret = slice_from_s(1, s_6);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 8:
++                {   int ret = slice_from_s(1, s_7);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 9:
++                {   int ret = slice_from_s(1, s_8);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 10:
++                {   int ret = slice_from_s(1, s_9);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 11:
++                {   int ret = slice_from_s(1, s_10);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 12:
++                {   int ret = slice_from_s(1, s_11);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 13:
++                {   int ret = slice_from_s(1, s_12);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 14:
++                {   int ret = slice_from_s(1, s_13);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 15:
++                {   int ret = skip_utf8(p, c, 0, l, 1);
++                    if (ret < 0) goto lab0;
++                    c = ret;
++                }
++                break;
++        }
++        continue;
++    lab0:
++        c = c1;
++        break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_lower_case() {
++    int among_var;
++    while(1) {
++        int c1 = c;
++        bra = c;
++        among_var = find_among(s_pool, a_1, 21, 0, 0);
++        if (!(among_var)) goto lab0;
++        ket = c;
++        switch (among_var) {
++            case 1:
++                {   int ret = slice_from_s(2, s_14);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 2:
++                {   int ret = slice_from_s(2, s_15);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 3:
++                {   int ret = slice_from_s(2, s_16);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 4:
++                {   int ret = slice_from_s(2, s_17);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 5:
++                {   int ret = slice_from_s(2, s_18);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 6:
++                {   int ret = slice_from_s(2, s_19);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 7:
++                {   int ret = slice_from_s(2, s_20);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 8:
++                {   int ret = slice_from_s(2, s_21);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 9:
++                {   int ret = slice_from_s(2, s_22);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 10:
++                {   int ret = slice_from_s(2, s_23);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 11:
++                {   int ret = slice_from_s(2, s_24);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 12:
++                {   int ret = slice_from_s(2, s_25);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 13:
++                {   int ret = slice_from_s(2, s_26);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 14:
++                {   int ret = slice_from_s(2, s_27);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 15:
++                {   int ret = slice_from_s(2, s_28);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 16:
++                {   int ret = slice_from_s(2, s_29);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 17:
++                {   int ret = slice_from_s(2, s_30);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 18:
++                {   int ret = slice_from_s(2, s_31);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 19:
++                {   int ret = slice_from_s(2, s_32);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 20:
++                {   int ret = slice_from_s(2, s_33);
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 21:
++                {   int ret = skip_utf8(p, c, 0, l, 1);
++                    if (ret < 0) goto lab0;
++                    c = ret;
++                }
++                break;
++        }
++        continue;
++    lab0:
++        c = c1;
++        break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_exception() {
++    int among_var;
++    bra = c;
++    if (c + 1 >= l || p[c + 1] >> 5 != 3 || !((3978034 >> (p[c + 1] & 0x1f)) & 1)) return 0;
++    among_var = find_among(s_pool, a_2, 85, 0, 0);
++    if (!(among_var)) return 0;
++    ket = c;
++    if (c < l) return 0;
++    switch (among_var) {
++        case 1:
++            {   int ret = slice_from_s(3, s_34);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 2:
++            {   int ret = slice_from_s(3, s_35);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 3:
++            {   int ret = slice_from_s(3, s_36);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 4:
++            {   int ret = slice_from_s(4, s_37);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 5:
++            {   int ret = slice_from_s(4, s_38);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 6:
++            {   int ret = slice_from_s(4, s_39);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 7:
++            {   int ret = slice_from_s(3, s_40);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 8:
++            {   int ret = slice_from_s(6, s_41);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 9:
++            {   int ret = slice_from_s(4, s_42);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 10:
++            {   int ret = slice_from_s(3, s_43);
++                if (ret < 0) return ret;
++            }
++            break;
++        case 11:
++            {   int ret = slice_from_s(3, s_44);
++                if (ret < 0) return ret;
++            }
++            break;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_mark_p1() {
++    I_p1 = l;
++    {   
++        int ret = out_grouping_U(g_vowel, 97, 121, 1);
++        if (ret < 0) return 0;
++        c += ret;
++    }
++    {   
++        int ret = in_grouping_U(g_vowel, 97, 121, 1);
++        if (ret < 0) return 0;
++        c += ret;
++    }
++    I_p1 = c;
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_prefixes() {
++    int among_var;
++    {   int c1 = c;
++        bra = c;
++        if (c + 1 >= l || p[c + 1] >> 5 != 3 || !((100958262 >> (p[c + 1] & 0x1f)) & 1)) goto lab0;
++        among_var = find_among(s_pool, a_3, 17, 0, 0);
++        if (!(among_var)) goto lab0;
++        ket = c;
++        switch (among_var) {
++            case 1:
++                if (!(I_p1 > 4)) goto lab0;
++                {   int ret = slice_del();
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 2:
++                if (!(I_p1 > 2)) goto lab0;
++                {   int ret = slice_del();
++                    if (ret < 0) return ret;
++                }
++                break;
++            case 3:
++                if (!(I_p1 > 1)) goto lab0;
++                {   int ret = slice_del();
++                    if (ret < 0) return ret;
++                }
++                break;
++        }
++    lab0:
++        c = c1;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_R2() {
++    if (!(I_p2 <= c)) return 0;
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_mark_p2() {
++    I_p2 = lb;
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_suffixes() {
++    
++    {   int ret = r_mark_p2();
++        if (ret < 0) return ret;
++    }
++    {   int m1 = l - c; (void)m1;
++        ket = c;
++        if (c <= lb || p[c - 1] >> 5 != 3 || !((41482026 >> (p[c - 1] & 0x1f)) & 1)) goto lab0;
++        if (!(find_among_b(s_pool, a_4, 143, 0, 0))) goto lab0;
++        bra = c;
++        {   int ret = r_R2();
++            if (ret == 0) goto lab0;
++            if (ret < 0) return ret;
++        }
++        {   int ret = slice_del();
++            if (ret < 0) return ret;
++        }
++    lab0:
++        c = l - m1;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::r_end_vowel() {
++    ket = c;
++    if (in_grouping_b_U(g_vowel, 97, 121, 0)) return 0;
++    bra = c;
++    {   int ret = slice_del();
++        if (ret < 0) return ret;
++    }
++    return 1;
++}
++
++int Xapian::InternalStemSlovak::stem() {
++    {   int c1 = c;
++        {   int ret = r_lower_case();
++            if (ret < 0) return ret;
++        }
++        c = c1;
++    }
++    {   int c2 = c;
++        {   int ret = r_un_accent();
++            if (ret < 0) return ret;
++        }
++        c = c2;
++    }
++    {   int c3 = c;
++        {   int ret = r_mark_p1();
++            if (ret < 0) return ret;
++        }
++        c = c3;
++    }
++    
++    {   int ret = r_prefixes();
++        if (ret < 0) return ret;
++    }
++    {   int c4 = c;
++        {   int ret = r_exception();
++            if (ret == 0) goto lab1;
++            if (ret < 0) return ret;
++        }
++        goto lab0;
++    lab1:
++        c = c4;
++        lb = c; c = l;
++
++        
++        {   int ret = r_suffixes();
++            if (ret < 0) return ret;
++        }
++        {   int m5 = l - c; (void)m5;
++            {   int ret = r_end_vowel();
++                if (ret < 0) return ret;
++            }
++            c = l - m5;
++        }
++        c = lb;
++    }
++lab0:
++    return 1;
++}
++
++Xapian::InternalStemSlovak::InternalStemSlovak()
++    : I_p2(0), I_p1(0)
++{
++}
++
++Xapian::InternalStemSlovak::~InternalStemSlovak()
++{
++}
++
++std::string
++Xapian::InternalStemSlovak::get_description() const
++{
++    return "slovak";
++}
+--- a/languages/slovak.h
++++ b/languages/slovak.h
+@@ -0,0 +1,29 @@
++/* Generated by Snowball 2.0.0 - https://snowballstem.org/ */
++
++
++#include "steminternal.h"
++
++namespace Xapian {
++
++class InternalStemSlovak : public SnowballStemImplementation {
++    int I_p2;
++    int I_p1;
++    int r_end_vowel();
++    int r_suffixes();
++    int r_prefixes();
++    int r_mark_p2();
++    int r_mark_p1();
++    int r_exception();
++    int r_un_accent();
++    int r_lower_case();
++    int r_R2();
++
++  public:
++
++    InternalStemSlovak();
++    ~InternalStemSlovak();
++    int stem();
++    std::string get_description() const;
++};
++
++}
+--- a/languages/slovak.sbl
++++ b/languages/slovak.sbl
+@@ -0,0 +1,248 @@
++// Alias: sk
++
++routines (
++  R2
++  lower_case
++  un_accent
++  exception
++  mark_p1
++  mark_p2  
++  prefixes
++  suffixes
++  end_vowel
++)
++
++externals ( stem )
++integers ( p1 p2 )
++groupings ( vowel )
++
++stringescapes {}
++
++stringdef A"   '{U+00C1}'    // dlhe a
++stringdef A:   '{U+00C4}'    // siroke a
++stringdef C<   '{U+010C}'   // c s makcenom
++stringdef D<   '{U+010E}'   // d s makcenom
++stringdef E"   '{U+00C9}'    // e s dlznom
++stringdef E<   '{U+011A}'   // e s makcenom
++stringdef I"   '{U+00CD}'    // i s dlznom
++stringdef L"   '{U+0139}'   // l s dlznom
++stringdef L<   '{U+013E}'   // l s makcenom
++stringdef N<   '{U+013D}'   // n s makcenom
++stringdef O>   '{U+00D4}'    // o s vokanom
++stringdef O"   '{U+00D3}'    // o s dlznom
++stringdef R"   '{U+0154}'   // r s dlznom
++stringdef R<   '{U+0158}'   // r s makcenom
++stringdef S<   '{U+0160}'   // s s makcenom
++stringdef T<   '{U+0164}'   // t s makcenom
++stringdef U"   '{U+00DA}'    // u s dlznom
++stringdef U^   '{U+016E}'   // u s kruzkom
++stringdef Y"   '{U+00DD}'    // y s dlznom
++stringdef Z<   '{U+017D}'   // z s makcenom
++
++stringdef a"   '{U+00E1}'    // dlhe a
++stringdef a:   '{U+00E4}'    // siroke a
++stringdef c<   '{U+010D}'   // c s makcenom
++stringdef d<   '{U+010F}'   // d s makcenom
++stringdef e"   '{U+00E9}'    // e s dlznom
++stringdef e<   '{U+011B}'   // e s makcenom
++stringdef i"   '{U+00ED}'    // i s dlznom
++stringdef l"   '{U+013A}'   // l s dlznom
++stringdef l<   '{U+013E}'   // l s makcenom
++stringdef n<   '{U+0148}'   // n s makcenom
++stringdef o>   '{U+00F4}'    // o s vokanom
++stringdef o"   '{U+00F3}'    // o s dlznom
++stringdef r"   '{U+0155}'   // r s dlznom
++stringdef r<   '{U+0159}'   // r s makcenom
++stringdef s<   '{U+0161}'   // s s makcenom
++stringdef t<   '{U+0165}'   // t s makcenom
++stringdef u"   '{U+00FA}'    // u s dlznom
++stringdef u^   '{U+016F}'   // u s kruzkom
++stringdef y"   '{U+00FD}'    // y s dlznom
++stringdef z<   '{U+017E}'   // z s makcenom
++stringdef ia   'ia'        // ia
++stringdef ie   'ie'        // ie
++stringdef iu   'iu'        // iu
++
++define vowel 'aeiyou'
++
++define un_accent as repeat (
++	[substring] among (
++		'{a"}' (<-'a')
++		'{a:}' (<-'a')
++		'{c<}' (<-'c')
++		'{d<}' (<-'d')
++		'{e"}' (<-'e')
++		'{e<}' (<-'e')
++		'{i"}' (<-'i')
++		'{l"}' (<-'l')
++		'{l<}' (<-'l')
++		'{n<}' (<-'n')
++		'{o>}' (<-'o')
++		'{o"}' (<-'o')
++		'{r"}' (<-'r')
++		'{r<}' (<-'r')
++		'{s<}' (<-'s')
++		'{t<}' (<-'t')
++		'{u"}' (<-'u')
++		'{u^}' (<-'u')
++		'{y"}' (<-'y')
++		'{z<}' (<-'z')
++		'' (next)
++	)
++)
++
++define lower_case as repeat (
++	[substring] among (
++		'{A"}' (<-'{a"}')
++		'{A:}' (<-'{a:}')
++		'{C<}' (<-'{c<}')
++		'{D<}' (<-'{d<}')
++		'{E"}' (<-'{e"}')
++		'{E<}' (<-'{e<}')
++		'{I"}' (<-'{i"}')
++		'{L"}' (<-'{l"}')
++		'{L<}' (<-'{l<}')
++		'{N<}' (<-'{n<}')
++		'{O>}' (<-'{o>}')
++		'{O"}' (<-'{o"}')
++		'{R"}' (<-'{r"}')
++		'{R<}' (<-'{r<}')
++		'{S<}' (<-'{s<}')
++		'{T<}' (<-'{t<}')
++		'{U"}' (<-'{u"}')
++		'{U^}' (<-'{u^}')
++		'{Y"}' (<-'{y"}')
++		'{Z<}' (<-'{z<}')
++		'' (next)
++	)
++)
++
++define exception as (
++    [substring] atlimit among (
++        /* specialne */
++        'som' 'si' 'je'
++		'sme' 'ste' 'su'
++		'bol' 'bola' 'bolo'
++		'bud' 'budte' 'budme' 'budu'
++		'budem' 'budes' 'bude' 'budeme' 'budete'
++        (<-'byt')
++
++        'mam' 'mas' 'ma' 'mame' 'mate' 'maju'
++		'mal' 'mala' 'malo' 'mali'
++		'maj' 'majme' 'majte'
++        (<-'mat')
++
++        'idem' 'ides' 'ide' 'ideme' 'idete' 'idu'
++		'isiel' 'siel' 'isla' 'sla' 'islo' 'slo' 'isli' 'sli'
++		'chod' 'chodte' 'pod' 'podme' 'podte'
++		'pojdem' 'pojdes' 'pojde' 'pojdeme' 'pojdete' 'pojdu'		
++        'iduc' 'iduca' 'iduce' 'iduci'
++        (<-'ist')
++
++        'jem' 'jes' 'jedia' 'jeme' 'jete'
++		'jedol' 'jedla' 'jedlo' 'jedli'
++        'jedz' 'jedzte' 'jedzme'
++        (<-'jest')
++
++		'babiek' 'babicka'
++		(<- 'babk')
++
++		'dlan'
++		(<- 'dlan')
++
++		'matka' 'maticka' 'mamka' 'mamicka'
++		(<- 'mam')
++
++		'majetok'
++		(<- 'majetk')
++
++		'meste' 'miest'
++		(<- 'mest')
++
++		'sral' 'srali'
++		(<- 'ser')
++
++		'zien'
++		(<- 'zen')
++    )
++)
++
++define mark_p1 as (
++    $p1 = limit
++	gopast vowel gopast non-vowel setmark p1
++)
++
++define prefixes as (
++	do (
++		[substring] among (
++			'proti'
++			(
++				$p1 > 4 delete
++			)
++			'bez' 'cez' 'naj' 'nad' 'pod' 'pre' 'pri' 'roz'
++			(
++				$p1 > 2 delete
++			)
++			'do' 'od' 'ob' 'po' 'ne' 'vy' 'vz' 'za'
++			(
++				$p1 > 1 delete
++			)
++		)
++	)
++)
++
++backwardmode (
++
++    define R2 as $p2 <= cursor
++
++	define mark_p2 as (
++		$p2 = limit
++	)
++
++    define suffixes as (
++		do mark_p2
++        do (
++            [substring] R2 among (
++				'ejsieho' 'ejsiemu'
++				'ejsich' 'ejsimi' 'inovia' 'encoch' 'encami'
++				'ejsom' 'ejsim' 'ejsia' 'ejsie' 'ejsej' 'eniec'
++				'ejsiu' 'ejsou' 'inych' 'inymi' 'ovych' 'ovymi'
++				'inami' 'inovi' 'inoch' 'atami' 'atach' 'encom'
++				'avame' 'avate' 'avaju' 'ovala' 'ovalo' 'ovali'
++				'ujeme' 'ujete'
++				'ejsi' 'iemu' 'ieho' 'inmu' 'inho' 'inej' 'ence'
++				'inou' 'inov' 'inom' 'inym' 'ovia' 'iach' 'atom'
++				'ovho' 'ovej' 'ovou' 'ovym' 'ovmu' 'ovom' 'atam'
++				'ieme' 'iete' 'avam' 'avas' 'oval' 'ujem' 'ujes'
++				'ujme' 'ujte' 'ujuc'
++				'ovi' 'ovy' 'och' 'ami' 'ach' 'iam'	'eho' 'ete'
++				'ych' 'ich' 'ymi' 'imi' 'ini' 'ata' 'atu' 'uju'
++				'ina' 'inu' 'ino' 'ine' 'sie' 'emu' 'ati' 'uje'
++				'ime' 'ite' 'ila' 'ilo' 'ili' 'iem' 'ies'
++				'ali' 'ala' 'alo' 'ame' 'ate' 'aju' 'eme'
++				'ove' 'ovu' 'ovo' 'jte' 'jme' 'ska'
++				'ym' 'im' 'ia' 'ie' 'ej' 'iu' 'om' 'ou'
++				'ho' 'mu' 'ov' 'mi' 'am' 'in' 'at' 'is' 'il'
++				'va' 'vu' 've' 'vo' 'al' 'es' 'it' 'as' 'te'
++				'me'
++				'v' 'n' 'a' 'm' 'i'	'u' 'e'  'y'
++                (delete)
++            )
++        )
++    )
++
++    define end_vowel as (
++        [vowel] (delete)
++    )	
++)
++
++define stem as (
++  do lower_case
++  do un_accent
++  do mark_p1
++  do prefixes
++  exception or backwards (
++	  do suffixes
++	  do end_vowel
++  )
++)
+--- a/languages/stem.cc
++++ b/languages/stem.cc
+@@ -67,6 +67,8 @@
+ 		return new InternalStemBasque;
+ 	    case CATALAN:
+ 		return new InternalStemCatalan;
++	    case CZECH:
++		return new InternalStemCzech;
+ 	    case DANISH:
+ 		return new InternalStemDanish;
+ 	    case DUTCH:
+@@ -103,6 +105,8 @@
+ 		return new InternalStemNorwegian;
+ 	    case NONE:
+ 		return NULL;
++	    case POLISH:
++		return new InternalStemPolish;
+ 	    case PORTUGUESE:
+ 		return new InternalStemPortuguese;
+ 	    case PORTER:
+@@ -111,6 +115,8 @@
+ 		return new InternalStemRussian;
+ 	    case ROMANIAN:
+ 		return new InternalStemRomanian;
++	    case SLOVAK:
++		return new InternalStemSlovak;
+ 	    case SPANISH:
+ 		return new InternalStemSpanish;
+ 	    case SWEDISH:

@@ -10,14 +10,17 @@ def system!(cmd)
 end
 
 source_dir = 'xapian_source'
-core = "xapian-core"
-bindings = "xapian-bindings"
+version = "1.4.33"
+core = "xapian-core-#{version}"
+bindings = "xapian-bindings-#{version}"
 xapian_config = "#{Dir.pwd}/#{core}/xapian-config"
 
 task :default do
-  [core, bindings].each do |x|
-    system! "tar -xJf #{source_dir}/#{x}.tar.xz"
-  end
+  # The archives are the original Xapian releases, our changes are only in the patches.
+  [core, bindings].each { |x| system! "tar -xJf #{source_dir}/#{x}.tar.xz" }
+  system! "patch -p1 -d #{core} < #{source_dir}/xapian-core-stemmers.patch"
+  system! "patch -p1 -d #{core} < #{source_dir}/xapian-core-zero-cutoff.patch"
+  system! "patch -p1 -d #{bindings} < #{source_dir}/xapian-bindings-64bit.patch"
 
   prefix = Dir.pwd
   ENV['LDFLAGS'] = "-L#{prefix}/lib"
@@ -26,14 +29,12 @@ task :default do
   system! "mkdir -p lib"
 
   Dir.chdir core do
-    system! 'sed -i".bak" -e "s/darwin\\[91\\]/darwin[912]/g" configure'
     system! "./configure --prefix=#{prefix} --exec-prefix=#{prefix} --enable-64bit-docid --enable-64bit-termcount --enable-64bit-termpos --disable-documentation"
     system! "make"
     system! "cp -r .libs/* ../lib/"
   end
 
   Dir.chdir bindings do
-    system! 'sed -i".bak" -e "s/darwin\\[91\\]/darwin[912]/g" configure'
     ENV['RUBY'] ||= "#{c['bindir']}/#{c['RUBY_INSTALL_NAME']}"
     ENV['XAPIAN_CONFIG'] = xapian_config
     system! "./configure --prefix=#{prefix} --exec-prefix=#{prefix} --with-ruby --disable-documentation"

@@ -2,3 +2,13 @@
 
 Xapian-Ruby installs the current Xapian libraries and Ruby bindings.
 The Xapian libraries will reside within the lib folder of this gem.
+
+== Updating Xapian
+
+xapian_source holds the original release archives from https://xapian.org/download and our changes as patches:
+
+xapian-core-stemmers.patch:: Czech, Polish and Slovak stemmers. The .sbl files are the source, the other files are generated from them in xapian-core (see languages/Makefile.mk).
+xapian-core-zero-cutoff.patch:: Skips the maximum weight recalculation when there is no minimum weight.
+xapian-bindings-64bit.patch:: The Rakefile builds Xapian with 64-bit ids, the ruby wrapper in the archive is generated for 32-bit ones. The patch holds the difference between two SWIG runs over ruby.i, with the headers of xapian-core configured without and with the --enable-64bit-* options.
+
+Replace both archives, change the version in the Rakefile and install the gem. The installation stops when a patch no longer applies. Generate the 64-bit patch again for every version.

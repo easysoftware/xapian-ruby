@@ -1,0 +1,11 @@
+--- a/matcher/multimatch.cc
++++ b/matcher/multimatch.cc
+@@ -825,7 +825,7 @@
+ 			}
+ 		    }
+ 		}
+-		if (rare(getorrecalc_maxweight(pl.get()) < min_weight)) {
++		if (min_weight > 0.0 && rare(getorrecalc_maxweight(pl.get()) < min_weight)) {
+ 		    LOGLINE(MATCH, "*** TERMINATING EARLY (3)");
+ 		    break;
+ 		}
