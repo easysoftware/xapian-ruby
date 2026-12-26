@@ -1,4 +1,4 @@
-## 1.6.0 (unreleased)
+## 1.6.0 (Dec 26, 2026)
 - Update xapian-core and xapian-bindings to 1.4.33
 - Custom modification: do not recalculate the maximum weight after each match when there is no minimum weight
 - Pack the original Xapian archives and keep our changes as patches next to them
