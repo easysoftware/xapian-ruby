@@ -1,0 +1,14 @@
+--- a/queryparser/termgenerator_internal.cc
++++ b/queryparser/termgenerator_internal.cc
+@@ -767,10 +767,7 @@
+ 	return output;
+     }
+ 
+-    bool try_word_break = (flags & MSet::SNIPPET_CJK_NGRAM);
+-    if (!try_word_break) {
+-	try_word_break = true;
+-    }
++    bool try_word_break = (flags & MSet::SNIPPET_NGRAMS) || is_ngram_enabled();
+ 
+     size_t term_start = 0;
+     double min_tw = 0, max_tw = 0;

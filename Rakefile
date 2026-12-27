@@ -20,6 +20,8 @@ task :default do
   [core, bindings].each { |x| system! "tar -xJf #{source_dir}/#{x}.tar.xz" }
   system! "patch -p1 -d #{core} < #{source_dir}/xapian-core-stemmers.patch"
   system! "patch -p1 -d #{core} < #{source_dir}/xapian-core-zero-cutoff.patch"
+  system! "patch -p1 -d #{core} < #{source_dir}/xapian-core-partial-stopwords.patch"
+  system! "patch -p1 -d #{core} < #{source_dir}/xapian-core-snippet-ngrams.patch"
   system! "patch -p1 -d #{bindings} < #{source_dir}/xapian-bindings-64bit.patch"
 
   prefix = Dir.pwd

@@ -1,3 +1,7 @@
+## 1.6.1 (unreleased)
+- Custom modification: find other forms of an unfinished last word also when it is a stopword, as in 1.5.1
+- Custom modification: highlight Chinese, Japanese and Korean words in snippets without n-grams, as in 1.5.1
+
 ## 1.6.0 (Dec 26, 2026)
 - Update xapian-core and xapian-bindings to 1.4.33
 - Custom modification: do not recalculate the maximum weight after each match when there is no minimum weight
