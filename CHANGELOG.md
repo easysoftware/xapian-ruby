@@ -1,4 +1,4 @@
-## 1.6.1 (unreleased)
+## 1.6.1 (Dec 27, 2026)
 - Custom modification: find other forms of an unfinished last word also when it is a stopword, as in 1.5.1
 - Custom modification: highlight Chinese, Japanese and Korean words in snippets without n-grams, as in 1.5.1
 
